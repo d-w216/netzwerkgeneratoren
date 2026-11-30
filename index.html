@@ -18,52 +18,121 @@
 @media (prefers-color-scheme:dark){:root{--paper:#12181E;--surface:#1A222A;--ink:#E4E9ED;--muted:#9AA8B5;--line:#2E3A45;--accent:#7FC2C6;--accent-soft:#1F3436;--alter:#5DCAA5;--warn:#E8B85C;--warn-soft:#3A2E17;color-scheme:dark}}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-.wrap{max-width:860px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.wrap{max-width:980px;margin:0 auto;padding:2rem 1.25rem 5rem}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.top>div:first-child{min-width:0}
 h1{font:400 2.1rem/1.15 var(--serif);margin:0 0 .4rem;letter-spacing:-.01em}
 .lede{color:var(--muted);margin:0 0 1.5rem;max-width:62ch}
-.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none;margin-top:.4rem}
+.topctl{display:flex;gap:.5rem;align-items:center;flex:none;margin-top:.4rem}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}
 .lang button{font:500 .85rem var(--sans);background:var(--surface);color:var(--muted);border:0;padding:.35rem .7rem;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--accent);color:var(--surface)}
-.controls{display:grid;gap:.75rem;margin-bottom:.75rem}
+.helpbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 .95rem var(--sans);cursor:pointer;padding:0}.helpbtn:hover{color:var(--accent);border-color:var(--accent)}
+.controls{display:grid;gap:.75rem;margin-bottom:.75rem}.controls[hidden]{display:none}
 input[type=search],select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.6rem .75rem;width:100%}
 input:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem}
-.legend{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}
-.legend summary{cursor:pointer}
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.4rem 1rem;margin:.4rem 0 .9rem}.lhead{font-weight:600;color:var(--ink);margin:.75rem 0 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem}
+.ftoggle{display:none;font:500 .9rem var(--sans);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.55rem .8rem;cursor:pointer;justify-self:start}
+.legend{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}.legend summary{cursor:pointer}
+.lhead{font-weight:600;color:var(--ink);margin:.75rem 0 .2rem}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.4rem 1rem;margin:.4rem 0 .9rem}
 .lgrid div{display:flex;gap:.5rem;align-items:center}.lgrid svg{width:30px;height:30px;flex:none}
+.ldesc{display:grid;gap:.45rem;margin:.4rem 0 .9rem}.ldesc div{display:grid;grid-template-columns:30px 1fr;gap:.6rem;align-items:start}.ldesc b{color:var(--ink);font-weight:600}
 .tabs{display:flex;gap:1.5rem;border-bottom:1px solid var(--line);margin:1.25rem 0 1rem}
 .tabs button{font:500 .95rem var(--sans);background:none;border:0;color:var(--muted);padding:.5rem 0;border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.tabs .tn{display:inline-block;min-width:1.35em;padding:0 .35em;margin-left:.3rem;border-radius:999px;background:var(--accent);color:var(--surface);font-size:.75rem;line-height:1.35em;text-align:center}
 .count{color:var(--muted);font-size:.9rem;margin:0 0 1rem}
-.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.25rem 1.25rem 1rem;margin-bottom:1rem}
-.head{display:flex;gap:1rem;align-items:flex-start}
-.head h2{font:600 1.05rem/1.3 var(--sans);margin:0}
-.head .ttl{flex:1}.typ{font-size:.82rem;color:var(--muted);margin-top:.15rem}
-.id{color:var(--muted);font-size:.8rem;white-space:nowrap}
-.icons{display:flex;gap:3px;flex:none;padding-top:2px}.icon{width:30px;height:30px;flex:none}.icon .m{fill:var(--surface);stroke:#BA7517;stroke-width:1.5}.icon .o{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
-.icon .e{fill:var(--ink)}.icon .f{fill:var(--alter)}.icon .h{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
-.icon .l{stroke:var(--muted);stroke-width:1.5}.icon .k{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 2.5;fill:none}
-blockquote{font:400 1.12rem/1.6 var(--serif);margin:.9rem 0;padding:0 0 0 1rem;border-left:3px solid var(--accent);max-width:68ch}
-blockquote.missing{border-color:var(--warn);color:var(--muted);font-style:italic}
-.tr{font:italic .98rem/1.6 var(--serif);color:var(--muted);margin:-.4rem 0 .9rem 1.2rem;max-width:66ch}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0 .75rem}
-.tag{font-size:.8rem;padding:.15rem .55rem;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
-.tag.w{background:var(--warn-soft);color:var(--warn)}
-details.refs-d{border-top:1px solid var(--line);padding-top:.6rem;margin-top:.4rem}
-summary{cursor:pointer;color:var(--muted);font-size:.9rem}
-ul.refs{list-style:none;padding:0;margin:.6rem 0 0}ul.refs li{padding:.35rem 0;font-size:.92rem;border-bottom:1px dashed var(--line)}ul.refs li:last-child{border:0}
-.note{color:var(--muted);font-size:.85rem}a{color:var(--accent)}
-.actions{display:flex;gap:.75rem;margin-top:.5rem}
-.actions .btnlink{font:500 .85rem var(--sans);border:1px solid var(--line);color:var(--accent);border-radius:6px;padding:.35rem .7rem;text-decoration:none;display:inline-flex;align-items:center}.actions .btnlink:hover{border-color:var(--accent)}
-.actions button{font:500 .85rem var(--sans);background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:.35rem .7rem;cursor:pointer}
 .status{padding:1rem;border-radius:8px;background:var(--warn-soft);color:var(--warn);margin-bottom:1rem}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem 1rem;margin-bottom:1rem}
+.head{display:flex;gap:1rem;align-items:flex-start}.head h2{font:600 1.02rem/1.35 var(--sans);margin:0;flex:1}
+.icon{width:30px;height:30px;flex:none}.icon .m{fill:var(--surface);stroke:#BA7517;stroke-width:1.5}.icon .o{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.icon .e{fill:var(--ink)}.icon .f{fill:var(--alter)}.icon .h{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.icon .l{stroke:var(--muted);stroke-width:1.5}.icon .k{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 2.5;fill:none}.icon .q{stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+blockquote{font:400 1.1rem/1.6 var(--serif);margin:.8rem 0;padding:0 0 0 1rem;border-left:3px solid var(--accent);max-width:70ch}
+blockquote.missing{border-color:var(--warn);color:var(--muted);font-style:italic}
+.tr{font:italic .98rem/1.6 var(--serif);color:var(--muted);margin:-.3rem 0 .9rem 1.2rem;max-width:68ch}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0 .6rem}
+.tag{font-size:.8rem;padding:.15rem .55rem;border-radius:4px;background:var(--accent-soft);color:var(--accent)}.tag.w{background:var(--warn-soft);color:var(--warn)}
+summary{cursor:pointer;color:var(--muted);font-size:.9rem}
+ul.refs{list-style:none;padding:0;margin:.4rem 0 0}ul.refs li{padding:.4rem 0;font-size:.9rem;border-bottom:1px dashed var(--line)}ul.refs li:last-child{border:0}
+.note{color:var(--muted);font-size:.85rem}a{color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 .2rem}
+.btn{font:500 .85rem var(--sans);background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:.38rem .75rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
+.btn:hover{border-color:var(--accent);color:var(--accent)}.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--surface)}.btn.pri:hover{filter:brightness(1.08);color:var(--surface)}
+a.btn{color:var(--accent)}
 footer{color:var(--muted);font-size:.85rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}footer p{margin:.3rem 0}
-.top>div:first-child{min-width:0}
-.topctl{display:flex;gap:.5rem;align-items:center;flex:none;margin-top:.4rem}.topctl .lang{margin-top:0}
-.helpbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 .95rem var(--sans);cursor:pointer;padding:0}.helpbtn:hover{color:var(--accent);border-color:var(--accent)}
-dialog#intro{border:0;border-radius:14px;padding:0;width:calc(100% - 2rem);max-width:560px;max-height:calc(100vh - 2rem);box-sizing:border-box;background:var(--surface);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.25);overflow:hidden}
+mark{background:var(--warn-soft);color:inherit;border-radius:2px;padding:0 1px}
+/* Studien-Etikett: Stichprobe / Gesamtnetzwerk */
+.nd{display:inline-flex;align-items:center;gap:.3rem;font:500 .74rem/1.2 var(--sans);padding:.14rem .5rem .14rem .3rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface);white-space:nowrap;vertical-align:.08em}
+.nd .icon{width:16px;height:16px}.nd.whole{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+/* --- Überblick --- */
+.ov-hint{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center;font-size:.84rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:.6rem .9rem;margin:0 0 .6rem}
+.ov-hint>span{display:inline-flex;align-items:center;gap:.45rem}.ov-hint b{color:var(--ink);font-weight:600}
+.fakebox{width:15px;height:15px;border:1.5px solid var(--muted);border-radius:3px;display:inline-block}
+.ov-group>summary{list-style:none;cursor:pointer;padding:.2rem 0 .3rem;margin-top:1.1rem;color:var(--ink);display:flex;align-items:center;gap:.6rem}.ov-group>summary::-webkit-details-marker{display:none}
+.ov-group>summary .icon{width:30px;height:30px}
+.ov-group h2{font:400 1.3rem/1.3 var(--serif);margin:0}
+.ov-group h2 .n{font:400 .85rem var(--sans);color:var(--muted);margin-left:.4rem}
+.ov-group>summary::after{content:"";width:.5em;height:.5em;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 0 .2em .2rem;transition:transform .15s}
+.ov-group:not([open])>summary::after{transform:rotate(-45deg)}.ov-group>summary:hover h2{color:var(--accent)}
+.ov-desc{font-size:.88rem;color:var(--muted);margin:0 0 .6rem;max-width:80ch}
+.ov-table{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ovr{display:grid;grid-template-columns:22px 28px minmax(0,1fr) 140px 110px 104px;gap:.7rem;align-items:start;padding:.6rem .9rem;font-size:.9rem;color:var(--ink)}
+.ovr.hd{font-size:.75rem;font-weight:600;color:var(--muted);padding-top:.45rem;padding-bottom:.45rem;border-bottom:1px solid var(--line);align-items:center}
+.gen{border-bottom:1px solid var(--line)}.gen:last-child{border-bottom:0}
+.gen>.ovr{cursor:pointer}.gen>.ovr:hover{background:var(--accent-soft)}.gen.open>.ovr{background:var(--accent-soft)}
+.c-cmp{display:flex;align-items:center;justify-content:center;padding-top:.2rem;cursor:pointer}.c-cmp input{width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer}.c-cmp input:disabled{cursor:not-allowed;opacity:.4}
+.ovr .icon{width:26px;height:26px}
+.c-main{all:unset;display:flex;flex-direction:column;gap:.2rem;min-width:0;cursor:pointer}
+.c-main:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.c-name{font-weight:500;display:flex;align-items:flex-start;gap:.4rem}.gen>.ovr:hover .c-name{color:var(--accent)}
+.chev{width:14px;height:14px;flex:none;margin-top:.25rem;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.gen.open .chev{transform:rotate(180deg)}
+.c-q{display:flex;gap:.45rem;align-items:flex-start;color:var(--muted);font:400 .9rem/1.45 var(--serif)}.c-q .st{margin-top:.15rem}
+.qt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.qt.miss{font:italic .85rem/1.45 var(--sans);color:var(--warn)}
+.gen.open .qt{-webkit-line-clamp:unset;display:block}
+.ovr .c-rel,.ovr .c-form{padding-top:.1rem}.ovr .c-form{color:var(--muted);font-size:.82rem}.ovr .c-n{text-align:right}
+.chip{font:500 .8rem/1.2 var(--sans);border:1px solid var(--accent);color:var(--accent);background:var(--surface);border-radius:999px;padding:.28rem .65rem;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip:hover{background:var(--accent);color:var(--surface)}.chip.none{border-color:var(--line);color:var(--muted);cursor:default;background:none}.chip.none:hover{background:none;color:var(--muted)}
+.det{padding:.3rem 1.2rem 1.1rem 5.4rem;background:var(--surface);border-top:1px dashed var(--line)}
+.det .typ{display:flex;align-items:center;gap:.5rem;font-size:.84rem;color:var(--muted);margin-top:.6rem}.det .typ .icon{width:24px;height:24px}
+.det h3{font:600 .82rem var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:1rem 0 .1rem}
+.ov-empty{border:1px dashed var(--line);border-radius:10px;padding:.8rem 1rem;color:var(--muted);font-size:.9rem;margin:0}
+.st{width:18px;height:18px;flex:none}.st .sw{fill:var(--alter)}.st .ss{fill:none;stroke:var(--alter);stroke-width:1.6}.st .sf{fill:none;stroke:var(--warn);stroke-width:1.6;stroke-dasharray:3 2}
+/* --- Studien --- */
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:.65rem .9rem;margin:0 0 1rem;font-size:.92rem}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
+.seg button{font:500 .82rem var(--sans);border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:.3rem .75rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.seg button .icon{width:16px;height:16px}.seg button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.paptoggle{display:flex;gap:.5rem;align-items:center;font-size:.9rem;color:var(--muted);margin:0 0 1rem;cursor:pointer}
+.pgens{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.5rem 0 0;padding:.55rem 0 0;border-top:1px solid var(--line);font-size:.88rem;list-style:none}
+/* --- Vergleich --- */
+.cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);-webkit-overflow-scrolling:touch}
+table.cmp{border-collapse:collapse;width:100%;font-size:.88rem;min-width:520px}
+table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:.6rem .75rem;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+table.cmp tr:last-child>*{border-bottom:0}table.cmp tr>*:first-child{border-left:0}
+table.cmp th[scope=row]{font-weight:600;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.03em;width:7.5rem;min-width:6.5rem;background:var(--paper);position:sticky;left:0;z-index:1}
+table.cmp td{min-width:150px}
+table.cmp thead th{background:var(--surface);vertical-align:top}
+.cmp-h{display:flex;gap:.5rem;align-items:flex-start;justify-content:space-between}.cmp-h b{font-weight:600;font-size:.95rem;line-height:1.3}
+.cmp-x{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;padding:0;font-size:1rem;line-height:1}.cmp-x:hover{color:var(--warn);border-color:var(--warn)}
+.cmp-cat{display:flex;align-items:center;gap:.45rem}.cmp-cat .icon{width:24px;height:24px}
+.cmp-q{font:400 .95rem/1.5 var(--serif)}.cmp-q .st{vertical-align:-3px;margin-right:.3rem}
+.cmp-tr{font:italic .9rem/1.5 var(--serif);color:var(--muted)}
+.cmp-studs{list-style:none;padding:0;margin:.4rem 0 0;display:grid;gap:.3rem;font-size:.82rem}
+.cmp-empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:1.5rem;text-align:center;color:var(--muted)}
+.cmp-empty p{margin:.3rem 0 1rem}.cmp-demo{display:inline-flex;align-items:center;gap:.5rem;background:var(--paper);border-radius:8px;padding:.5rem .8rem;margin:.2rem 0 1rem;color:var(--ink)}
+.cmpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:11;display:flex;align-items:center;gap:.6rem;background:var(--ink);color:var(--paper);border-radius:999px;padding:.4rem .45rem .4rem 1rem;box-shadow:0 6px 24px rgba(0,0,0,.22);font-size:.88rem;max-width:calc(100% - 1.5rem)}
+.cmpbar[hidden]{display:none}.cmpbar .btn.pri{border-radius:999px;background:var(--accent);border-color:var(--accent)}
+.cmpbar .cb-x{background:none;border:0;color:inherit;opacity:.75;cursor:pointer;font:inherit;font-size:.82rem;padding:.3rem .4rem;text-decoration:underline}
+@media (prefers-color-scheme:dark){.cmpbar .btn.pri{color:#12181E}}
+/* --- Scroll-Hilfe --- */
+.scrollnav{position:fixed;right:1rem;bottom:1rem;display:flex;flex-direction:column;gap:.5rem;z-index:10;transition:bottom .2s}
+body.has-bar .scrollnav{bottom:4.6rem}
+.scrollnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.scrollnav button:hover{border-color:var(--accent);color:var(--accent)}.scrollnav button[hidden]{display:none}.scrollnav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* --- Popup --- */
+dialog#intro{border:0;border-radius:14px;padding:0;width:calc(100% - 2rem);max-width:580px;max-height:calc(100vh - 2rem);box-sizing:border-box;background:var(--surface);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.25);overflow:hidden}
 dialog#intro[open]{display:flex;flex-direction:column}.in-body{padding:24px 28px 6px;overflow:auto;flex:1 1 auto;min-height:0}
 dialog#intro::backdrop{background:rgba(18,24,30,.45)}
 .in-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.7rem}
@@ -72,40 +141,22 @@ dialog#intro::backdrop{background:rgba(18,24,30,.45)}
 .in-lead{margin:0 0 .8rem;font-size:.92rem;line-height:1.5}.in-lead b,.in-steps b{font-weight:600}
 .in-steps{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-direction:column;gap:.5rem;font-size:.88rem;line-height:1.45}
 .in-steps li{display:flex;gap:.75rem;align-items:flex-start}.in-steps .num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.in-steps .chip{pointer-events:none;padding:.05rem .45rem;font-size:.75rem}.in-steps .fakebox{vertical-align:-2px;width:13px;height:13px}
 .in-sym{display:grid;grid-template-columns:auto 1fr;gap:.45rem .9rem;align-items:start;font-size:.8rem;color:var(--ink);background:var(--paper);border-radius:8px;padding:.65rem .8rem;margin-bottom:.6rem}
 .in-h{font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:.35rem;white-space:nowrap}.in-row{display:flex;flex-wrap:wrap;gap:.25rem .9rem}.in-row>span{display:flex;align-items:center;gap:.4rem}
-.in-sym .icon{width:24px;height:24px}.in-sym .icon.nd{width:20px;height:20px;flex:none}.in-sym .st{width:14px;height:14px}.in-sym b{font-weight:600}.in-note{font-size:.72rem;color:var(--muted);grid-column:2;margin-top:-.2rem}
+.in-sym .icon{width:24px;height:24px}.in-sym .icon.nd-s{width:20px;height:20px;flex:none}.in-sym .nd .icon{width:16px;height:16px}.in-sym .st{width:14px;height:14px}.in-note{font-size:.72rem;color:var(--muted);grid-column:2;margin-top:-.2rem}
 .in-foot{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;flex:none;padding:12px 28px 16px;border-top:1px solid var(--line);background:var(--surface)}
 .in-foot label{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted);cursor:pointer}.in-foot input{width:16px;height:16px;accent-color:var(--accent)}
 .in-go{font:500 .95rem var(--sans);background:var(--accent);color:var(--surface);border:0;border-radius:8px;padding:.7rem 1.4rem;min-height:44px;cursor:pointer}
 .in-hint{margin:0 0 .4rem;font-size:.72rem;color:var(--muted)}
-@media (max-width:520px){dialog#intro{margin:auto 0 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;max-height:92vh}.in-body{padding:20px 18px 6px}.in-foot{padding:10px 18px 14px}.in-sym{grid-template-columns:1fr}.in-note{grid-column:1}.in-h{padding-top:.2rem}.in-head h2{font-size:1.35rem}.in-go{flex:1}}
-.ftoggle{display:none;font:500 .9rem var(--sans);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.55rem .8rem;cursor:pointer;justify-self:start}
-.paptoggle{display:flex;gap:.5rem;align-items:center;font-size:.9rem;color:var(--muted);margin:0 0 1rem;cursor:pointer}
-mark{background:var(--warn-soft);color:inherit;border-radius:2px;padding:0 1px}
-@media (max-width:520px){.top{flex-direction:column-reverse;gap:.4rem}.topctl{align-self:flex-end;margin-top:0}h1{font-size:1.8rem}}
-@media (max-width:700px){.ftoggle{display:inline-block}.controls .row{display:none}.controls.open .row{display:grid}}
-/* --- Überblick --- */
-.ov-legend{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.25rem 1.1rem .4rem;margin-bottom:1.25rem}
-.ov-legend .lhead{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.ov-legend .lgrid{font-size:.88rem}
-.ov-group h2{font:400 1.3rem/1.3 var(--serif);margin:1.4rem 0 .5rem;display:inline}.ov-group>summary{list-style:none;cursor:pointer;padding:.2rem 0 .5rem;margin-top:1rem;color:var(--ink)}.ov-group>summary::-webkit-details-marker{display:none}
-.ov-group>summary h2::before{content:"";display:inline-block;width:.45em;height:.45em;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 .7rem .22em .1rem;transition:transform .15s}.ov-group:not([open])>summary h2::before{transform:rotate(-45deg)}.ov-group>summary:hover h2{color:var(--accent)}.ov-group h2 .n{font:400 .85rem var(--sans);color:var(--muted);margin-left:.4rem}
-.ov-table{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.ovr{display:grid;grid-template-columns:32px minmax(0,1fr) 150px 120px 52px;gap:.7rem;align-items:start;padding:.65rem .9rem;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--ink);text-decoration:none}
-a.ovr{cursor:pointer}a.ovr:hover{background:var(--accent-soft)}a.ovr:hover .c-name{color:var(--accent)}a.ovr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.c-main{display:flex;flex-direction:column;gap:.2rem;min-width:0}.c-q{display:flex;gap:.45rem;align-items:flex-start;color:var(--muted);font:400 .9rem/1.45 var(--serif)}.c-q .st{margin-top:.15rem}
-.qt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.qt.miss{font:italic .85rem/1.45 var(--sans);color:var(--warn)}
-.ovr .c-rel,.ovr .c-form,.ovr .c-n{padding-top:.1rem}.ovr.hd{align-items:center}
-.ovr:last-child{border-bottom:0}.ovr.hd{font-size:.75rem;font-weight:600;color:var(--muted);padding-top:.45rem;padding-bottom:.45rem}
-.ovr .icon{width:26px;height:26px}.ovr .c-form{color:var(--muted);font-size:.82rem}.ovr .c-n{font-variant-numeric:tabular-nums;text-align:right}
-.ovr .c-name{font-weight:500}
-.st{width:18px;height:18px;flex:none}.st .sw{fill:var(--alter)}.st .ss{fill:none;stroke:var(--alter);stroke-width:1.6}.st .sf{fill:none;stroke:var(--warn);stroke-width:1.6;stroke-dasharray:3 2}
-.ov-empty{border:1px dashed var(--line);border-radius:10px;padding:.8rem 1rem;color:var(--muted);font-size:.9rem;margin:0}
-@media (max-width:700px){.scrollnav{right:.5rem;bottom:.75rem}.scrollnav button{width:38px;height:38px;opacity:.92}.ov-table{margin-right:2.6rem}.ovr{grid-template-columns:28px minmax(0,1fr) 24px}.ovr .c-rel,.ovr .c-form{display:none}.ovr.hd{display:none}}
-.scrollnav{position:fixed;right:1rem;bottom:1rem;display:flex;flex-direction:column;gap:.5rem;z-index:10}
-.scrollnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.scrollnav button:hover{border-color:var(--accent);color:var(--accent)}.scrollnav button[hidden]{display:none}.scrollnav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* --- Mobil --- */
+@media (max-width:760px){.ftoggle{display:inline-block}.controls .row{display:none}.controls.open .row{display:grid}
+ .ovr{grid-template-columns:20px 24px minmax(0,1fr) auto;gap:.55rem;padding:.6rem .7rem}.ovr .c-rel,.ovr .c-form{display:none}.ovr.hd{display:none}
+ .chip .w{display:none}.det{padding:.2rem .9rem 1rem}.scrollnav{right:.5rem;bottom:.75rem}.scrollnav button{width:38px;height:38px;opacity:.92}body.has-bar .scrollnav{bottom:4.2rem}
+ .ov-table{margin-right:2.4rem}}
+@media (max-width:520px){.top{flex-direction:column-reverse;gap:.4rem}.topctl{align-self:flex-end;margin-top:0}h1{font-size:1.8rem}.tabs{gap:1.1rem}
+ dialog#intro{margin:auto 0 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;max-height:92vh}.in-body{padding:20px 18px 6px}.in-foot{padding:10px 18px 14px}.in-sym{grid-template-columns:1fr}.in-note{grid-column:1}.in-h{padding-top:.2rem}.in-head h2{font-size:1.35rem}.in-go{flex:1}
+ .cmpbar{left:.6rem;right:.6rem;transform:none;justify-content:space-between}.ov-hint{font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -119,7 +170,7 @@ a.ovr{cursor:pointer}a.ovr:hover{background:var(--accent-soft)}a.ovr:hover .c-na
       </div>
     </div>
   </div>
-  <div class="controls">
+  <div class="controls" id="controls">
     <input id="q" type="search" autocomplete="off">
     <button type="button" class="ftoggle" id="f-toggle" aria-expanded="false" aria-controls="f-row">Filter</button>
     <div class="row" id="f-row">
@@ -129,12 +180,12 @@ a.ovr{cursor:pointer}a.ovr:hover{background:var(--accent-soft)}a.ovr:hover .c-na
       <select id="f-relationstyp"></select>
       <select id="f-text"></select>
     </div>
-    <details class="legend"><summary data-i="legend">Was bedeuten die Symbole?</summary><div id="lgrid"></div><p class="note" data-i="legendNote"></p></details>
+    <details class="legend"><summary data-i="legend">Was bedeuten die Symbole?</summary><div id="lgrid"></div></details>
   </div>
   <div class="tabs" role="tablist">
     <button role="tab" id="tab-ov" aria-selected="true" data-i="tabOv">Überblick</button>
-    <button role="tab" id="tab-gen" aria-selected="false" data-i="tabGen">Generatoren</button>
     <button role="tab" id="tab-pap" aria-selected="false" data-i="tabPap">Studien</button>
+    <button role="tab" id="tab-cmp" aria-selected="false">Vergleich</button>
   </div>
   <div id="status" class="status" hidden></div>
   <p class="count" id="count"></p>
@@ -142,6 +193,7 @@ a.ovr{cursor:pointer}a.ovr:hover{background:var(--accent-soft)}a.ovr:hover .c-na
   <footer id="foot"></footer>
 </main>
 <dialog id="intro" aria-labelledby="in-title"></dialog>
+<div class="cmpbar" id="cmpbar" hidden><span id="cb-txt"></span><button type="button" class="cb-x" id="cb-clear"></button><button type="button" class="btn pri" id="cb-go"></button></div>
 <div class="scrollnav"><button type="button" id="to-top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" id="to-bottom" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 
 <script>
@@ -156,92 +208,135 @@ window.addEventListener("error",function(e){if(e.target&&e.target!==window&&e.ta
 const SHEET_ID = "1ItqffWKfLRJe1FDZ9wzfYD3xoCK0J2J-6xvuZzJLSwg";
 /* Kontakt für Ergänzungen (E-Mail-Adresse oder URL). Leer lassen, dann wird keine Kontaktzeile angezeigt. */
 const CONTACT = "";
+const MAXCMP = 5;
 
 const UI = {
  de:{title:"Netzwerkgeneratoren-Atlas",lede:"Fragen zur Erhebung sozialer Netzwerke im Originalwortlaut – mit den Studien, die sie eingesetzt haben.",
-  search:"Suche in Fragetext, Name, Autor:in oder Titel",alldesign:"Alle Designs",allebene:"Alle Akteurstypen",allmodus:"Ein- und zweimodal",allrelationstyp:"Alle Relationstypen",hDesign:"Design: von Ego zum Gesamtnetzwerk",hEbene:"Knoten: links Akteure, rechts womit sie verbunden sind",hModus:"Modus: womit sind Akteure verbunden?",
-  legend:"Was bedeuten die Symbole?",legendNote:"Vor jedem Titel stehen zwei Symbole: das Design und die Knotentypen (gleiche Formen links und rechts = einmodal, verschiedene = zweimodal). Im Design-Symbol: schwarz = Ego, grün = selbst befragt, leer = nur genannt, gestrichelte Linie = von Ego berichtet, gestrichelter Rahmen = abgegrenzte Gruppe mit Namensliste.",
-  tabGen:"Generatoren",tabPap:"Studien",gen1:"Generator",genN:"Generatoren",pap1:"Studie",papN:"Studien",loading:"Daten werden geladen …",
-  usedIn:n=>`Eingesetzt in ${n} ${n===1?"Studie":"Studien"}`,noLink:"Noch keine Studie verknüpft.",
-  limit:n=>n?`max. ${n} Nennungen`:"Nennungen unbegrenzt",period:"Zeitraum",interp:"Nachfragen",copy:"Fragetext kopieren",copied:"Kopiert",
+  search:"Suche in Fragetext, Name, Autor:in oder Titel",alldesign:"Alle Kategorien",allebene:"Alle Akteurstypen",allmodus:"Ein- und zweimodal",allrelationstyp:"Alle Relationstypen",alltext:"Alle Fragetexte",
+  hDesign:"Kategorie: Wie wird das Netzwerk erhoben?",hEbene:"Knoten: links Akteure, rechts womit sie verbunden sind",hText:"Fragetext",hNd:"Studien: Was wurde untersucht?",
+  legend:"Was bedeuten die Symbole?",
+  tabOv:"Überblick",tabPap:"Studien",tabCmp:"Vergleich",gen1:"Generator",genN:"Generatoren",pap1:"Studie",papN:"Studien",loading:"Daten werden geladen …",
+  noLink:"Noch keine Studie verknüpft.",limit:n=>n?`max. ${n} Nennungen`:"Nennungen unbegrenzt",unlimited:"unbegrenzt",period:"Zeitraum",interp:"Nachfragen",copy:"Fragetext kopieren",copied:"Kopiert",
   wording:"Wortlaut",empty:"Keine Treffer. Suchbegriff kürzen oder Filter zurücksetzen.",issues:"Hinweis für die Datenpflege",
   noShare:"Das Sheet ist nicht freigegeben. In Google Sheets: Teilen → „Jeder mit dem Link“ → Betrachter.",unreadable:n=>`Tabellenblatt „${n}“ nicht lesbar.`,
   foot:(g,p)=>`${g} Generatoren, ${p} Studien. Daten live aus Google Sheets.`,ownTr:"Übersetzung",
-  tabOv:"Überblick",hText:"Fragetext",stw:"wörtlich belegt",sts:"sinngemäß",stf:"fehlt noch",
-  ovCount:(g,l)=>`${g} ${g===1?"Generator":"Generatoren"} · ${l} ${l===1?"Verknüpfung":"Verknüpfungen"} zu Studien · sortiert nach Design`,ovEmpty:"Noch kein Generator erfasst.",ovGo:"Eintrag →",
-  colType:"Typ",colId:"ID",colName:"Name",colRel:"Relation",colForm:"Erhebung",colText:"Text",colN:"Studien",
-  stage0:"Stufe 0 = keine erfragte Beziehung, sondern ein gemeinsames Merkmal, das nachträglich zu Verbindungen verknüpft wird: Zugehörigkeit (Projekt, Gruppe), Ort (Büro, Stockwerk) oder Eigenschaft.",
-  alltext:"Alle Fragetexte",help:"Hilfe",inTitle:"Willkommen beim Netzwerkgeneratoren-Atlas",
+  stw:"wörtlich belegt",sts:"sinngemäß",stf:"fehlt noch",qMissing:"Wortlaut fehlt noch",
+  ovCount:(g,l)=>`${g} ${g===1?"Generator":"Generatoren"} · ${l} ${l===1?"Verknüpfung":"Verknüpfungen"} zu Studien`,ovEmpty:"Noch kein Generator erfasst.",
+  colCmp:"Vgl.",colName:"Name und Fragetext",colRel:"Relation",colForm:"Erhebung",colN:"Studien",
+  hintRow:"<b>Zeile anklicken:</b> alle Angaben",hintBox:"<b>Kästchen:</b> bis zu 5 vergleichen",hintChip:"<b>Studien</b> dieses Generators zeigen",
+  chip:n=>`${n} <span class="w">${n===1?"Studie":"Studien"} </span>→`,showStudies:n=>`${n} ${n===1?"Studie":"Studien"} anzeigen →`,usedIn:n=>`Eingesetzt in ${n} ${n===1?"Studie":"Studien"}`,
+  cmpAdd:n=>`„${n}“ zum Vergleich auswählen`,cmpFull:`Höchstens ${MAXCMP} Generatoren gleichzeitig`,cmpBar:n=>`${n} von ${MAXCMP} ausgewählt`,cmpGo:"Vergleichen →",cmpClear:"Leeren",
+  cmpCount:n=>`${n} ${n===1?"Generator":"Generatoren"} im Vergleich (höchstens ${MAXCMP})`,cmpEmptyT:"Noch nichts zum Vergleichen ausgewählt",
+  cmpEmpty:`Im Überblick das Kästchen vor bis zu ${MAXCMP} Generatoren anklicken. Sie erscheinen hier nebeneinander.`,cmpBack:"Zum Überblick",cmpRemove:n=>`„${n}“ aus dem Vergleich entfernen`,
+  rCat:"Kategorie",rNodes:"Knoten",rRel:"Relation",rForm:"Erhebungsform",rMax:"Nennungen",rPeriod:"Zeitraum",rInterp:"Nachfragen",rQ:"Fragetext",rTr:"Übersetzung",rStud:"Studien",rNote:"Anmerkungen",
+  filtGen:n=>`Studien, die „${n}“ eingesetzt haben`,clearFilter:"Filter entfernen ×",segAll:"Alle",ndNone:"ohne Angabe",
+  ndExpl:"Stichprobe: Befragte einer Stichprobe berichten über ihr persönliches Netzwerk. Gesamtnetzwerk: alle Mitglieder einer abgegrenzten Gruppe (z. B. Firma, Cluster, Abteilung) werden befragt.",
+  link:"Originalquelle",unpub:"Unveröffentlichte Erhebung",papAll:n=>`Auch ${n} noch nicht ausgewertete Studien zeigen`,papHidden:n=>`${n} weitere Studien sind noch keinem Generator zugeordnet und ausgeblendet.`,
+  help:"Hilfe",inTitle:"Willkommen beim Netzwerkgeneratoren-Atlas",
   inLead:"Ein Katalog der Fragen, mit denen soziale Netzwerke erhoben werden – im Originalwortlaut und mit den Studien, die sie eingesetzt haben. Hilfreich, wenn Sie einen <b>Fragebogen bauen</b>, <b>Fragen vergleichen</b> oder <b>passende Studien finden</b> wollen.",
-  inSteps:["<b>Überblick:</b> alle Fragen, sortiert von der einfachen Zugehörigkeit (Stufe 0) bis zum Gesamtnetzwerk (Stufe 4). Eine Zeile anklicken öffnet den ausführlichen Eintrag.","<b>Suchen &amp; filtern:</b> nach Stichwort, Relation (z. B. Rat, Wissen) oder nur nach wörtlich belegten Fragen.","<b>Übernehmen:</b> Fragetext kopieren oder die Originalquelle online öffnen."],
-  inSymDesign:"Design",inStages:["Gemeinsames Merkmal","Ego nennt Alteri","+ Alter-Alter-Angaben","Alteri selbst befragt","Gesamtnetzwerk"],
-  inSymNodes:"Knoten",inNodes:["Person","Organisation / Gruppe","Kategorie (Rolle, Beruf …)"],inMode:"Zwei gleiche Formen = einmodal, verschiedene = zweimodal (z. B. Person – Projekt).",inSymText:"Fragetext",inDont:"Nicht mehr anzeigen",inGo:"Los geht’s",inClose:"Schließen",inHint:"Diese Hilfe finden Sie jederzeit über „?“ oben neben DE / EN.",qMissing:"Wortlaut fehlt noch",toTop:"Nach oben",toBottom:"Nach unten",filters:n=>n?`Filter (${n})`:"Filter",link:"Link kopieren",linkDone:"Link kopiert",study:"Originalquelle",
-  unpub:"Unveröffentlichte Erhebung",papAll:n=>`Auch ${n} noch nicht ausgewertete Studien zeigen`,papHidden:n=>`${n} weitere Studien sind noch keinem Generator zugeordnet und ausgeblendet.`,
+  inSteps:["<b>Überblick:</b> alle Fragen in fünf Kategorien. Eine Zeile anklicken klappt alle Angaben auf – Fragetext, Übersetzung, Studien.",
+   "<b>Studien:</b> Auf <span class=\"chip\">3 Studien →</span> klicken zeigt genau die Studien zu dieser Frage. Jede Studie ist als <b>Stichprobe</b> oder <b>Gesamtnetzwerk</b> markiert.",
+   "<b>Vergleichen:</b> Das Kästchen <span class=\"fakebox\"></span> vor bis zu 5 Fragen setzen, dann den Reiter „Vergleich“ öffnen.",
+   "<b>Übernehmen:</b> Fragetext kopieren oder die Originalquelle online öffnen."],
+  inSymDesign:"Kategorie",inSymNodes:"Knoten",inNodes:["Person","Organisation / Gruppe","Kategorie (Rolle, Beruf …)"],inMode:"Zwei gleiche Formen = einmodal, verschiedene = zweimodal (z. B. Person – Projekt).",
+  inSymText:"Fragetext",inSymNd:"Studie",inDont:"Nicht mehr anzeigen",inGo:"Los geht’s",inClose:"Schließen",inHint:"Diese Hilfe finden Sie jederzeit über „?“ oben neben DE / EN.",
+  toTop:"Nach oben",toBottom:"Nach unten",filters:n=>n?`Filter (${n})`:"Filter",
   cite:d=>`Zitiervorschlag: Netzwerkgeneratoren-Atlas – Katalog von Fragen zur Erhebung sozialer Netzwerke. https://d-w216.github.io/netzwerkgeneratoren/ (abgerufen am ${d}).`,
   contact:"Ergänzungen und Korrekturen:"},
  en:{title:"Network Generator Atlas",lede:"Survey questions for collecting social network data, in their original wording – with the studies that used them.",
-  search:"Search question text, name, author or title",alldesign:"All designs",allebene:"All actor types",allmodus:"One- and two-mode",allrelationstyp:"All relation types",hDesign:"Design: from ego to whole network",hEbene:"Nodes: left the actors, right what they are linked to",hModus:"Mode: what are actors linked to?",
-  legend:"What do the symbols mean?",legendNote:"Each title is preceded by two symbols: the design and the node types (same shapes left and right = one-mode, different = two-mode). In the design symbol: black = ego, green = surveyed themselves, empty = named only, dashed line = reported by ego, dashed frame = bounded group with roster.",
-  tabGen:"Generators",tabPap:"Studies",gen1:"generator",genN:"generators",pap1:"study",papN:"studies",loading:"Loading data …",
-  usedIn:n=>`Used in ${n} ${n===1?"study":"studies"}`,noLink:"No study linked yet.",
-  limit:n=>n?`max. ${n} names`:"no limit on names",period:"Period",interp:"Follow-up items",copy:"Copy question",copied:"Copied",
+  search:"Search question text, name, author or title",alldesign:"All categories",allebene:"All actor types",allmodus:"One- and two-mode",allrelationstyp:"All relation types",alltext:"All question texts",
+  hDesign:"Category: how is the network collected?",hEbene:"Nodes: left the actors, right what they are linked to",hText:"Question text",hNd:"Studies: what was examined?",
+  legend:"What do the symbols mean?",
+  tabOv:"Overview",tabPap:"Studies",tabCmp:"Compare",gen1:"generator",genN:"generators",pap1:"study",papN:"studies",loading:"Loading data …",
+  noLink:"No study linked yet.",limit:n=>n?`max. ${n} names`:"no limit on names",unlimited:"no limit",period:"Period",interp:"Follow-up items",copy:"Copy question",copied:"Copied",
   wording:"Wording",empty:"No results. Shorten your search or reset the filters.",issues:"Note for data maintenance",
   noShare:"The sheet is not shared. In Google Sheets: Share → “Anyone with the link” → Viewer.",unreadable:n=>`Sheet “${n}” could not be read.`,
   foot:(g,p)=>`${g} generators, ${p} studies. Live data from Google Sheets.`,ownTr:"Translation",
-  tabOv:"Overview",hText:"Question text",stw:"verbatim",sts:"paraphrased",stf:"still missing",
-  ovCount:(g,l)=>`${g} ${g===1?"generator":"generators"} · ${l} ${l===1?"link":"links"} to studies · sorted by design`,ovEmpty:"No generator recorded yet.",ovGo:"Entry →",
-  colType:"Type",colId:"ID",colName:"Name",colRel:"Relation",colForm:"Collection",colText:"Text",colN:"Studies",
-  stage0:"Stage 0 = no reported tie but a shared attribute turned into ties afterwards: affiliation (project, group), location (office, floor) or characteristic.",
-  alltext:"All question texts",help:"Help",inTitle:"Welcome to the Network Generator Atlas",
+  stw:"verbatim",sts:"paraphrased",stf:"still missing",qMissing:"Wording still missing",
+  ovCount:(g,l)=>`${g} ${g===1?"generator":"generators"} · ${l} ${l===1?"link":"links"} to studies`,ovEmpty:"No generator recorded yet.",
+  colCmp:"Cmp.",colName:"Name and question",colRel:"Relation",colForm:"Collection",colN:"Studies",
+  hintRow:"<b>Click a row:</b> all details",hintBox:"<b>Checkbox:</b> compare up to 5",hintChip:"show the <b>studies</b> for this generator",
+  chip:n=>`${n} <span class="w">${n===1?"study":"studies"} </span>→`,showStudies:n=>`Show ${n} ${n===1?"study":"studies"} →`,usedIn:n=>`Used in ${n} ${n===1?"study":"studies"}`,
+  cmpAdd:n=>`Select “${n}” for comparison`,cmpFull:`At most ${MAXCMP} generators at a time`,cmpBar:n=>`${n} of ${MAXCMP} selected`,cmpGo:"Compare →",cmpClear:"Clear",
+  cmpCount:n=>`${n} ${n===1?"generator":"generators"} compared (at most ${MAXCMP})`,cmpEmptyT:"Nothing selected for comparison yet",
+  cmpEmpty:`In the overview, tick the box in front of up to ${MAXCMP} generators. They will appear here side by side.`,cmpBack:"Go to overview",cmpRemove:n=>`Remove “${n}” from comparison`,
+  rCat:"Category",rNodes:"Nodes",rRel:"Relation",rForm:"Collection",rMax:"Names",rPeriod:"Period",rInterp:"Follow-up items",rQ:"Question",rTr:"Translation",rStud:"Studies",rNote:"Notes",
+  filtGen:n=>`Studies that used “${n}”`,clearFilter:"Remove filter ×",segAll:"All",ndNone:"not specified",
+  ndExpl:"Sample: respondents from a sample report on their personal network. Whole network: all members of a bounded group (e.g. firm, cluster, department) are surveyed.",
+  link:"Original source",unpub:"Unpublished survey",papAll:n=>`Also show ${n} studies not yet analysed`,papHidden:n=>`${n} more studies are not yet linked to a generator and are hidden.`,
+  help:"Help",inTitle:"Welcome to the Network Generator Atlas",
   inLead:"A catalogue of the questions used to collect social network data – in their original wording and with the studies that used them. Useful when you want to <b>build a questionnaire</b>, <b>compare questions</b> or <b>find suitable studies</b>.",
-  inSteps:["<b>Overview:</b> all questions, sorted from simple affiliation (stage 0) to the whole network (stage 4). Click a row to open the full entry.","<b>Search &amp; filter:</b> by keyword, relation (e.g. advice, knowledge) or verbatim questions only.","<b>Reuse:</b> copy the question text or open the original source online."],
-  inSymDesign:"Design",inStages:["Shared attribute","Ego names alters","+ alter–alter ties","Alters surveyed","Whole network"],
-  inSymNodes:"Nodes",inNodes:["Person","Organisation / group","Category (role, occupation …)"],inMode:"Two identical shapes = one-mode, different shapes = two-mode (e.g. person – project).",inSymText:"Question text",inDont:"Don’t show again",inGo:"Let’s go",inClose:"Close",inHint:"You can open this help at any time with “?” next to DE / EN.",qMissing:"Wording still missing",toTop:"Back to top",toBottom:"To the bottom",filters:n=>n?`Filters (${n})`:"Filters",link:"Copy link",linkDone:"Link copied",study:"Original source",
-  unpub:"Unpublished survey",papAll:n=>`Also show ${n} studies not yet analysed`,papHidden:n=>`${n} more studies are not yet linked to a generator and are hidden.`,
+  inSteps:["<b>Overview:</b> all questions in five categories. Click a row to expand all details – question, translation, studies.",
+   "<b>Studies:</b> clicking <span class=\"chip\">3 studies →</span> shows exactly the studies for that question. Each study is labelled <b>sample</b> or <b>whole network</b>.",
+   "<b>Compare:</b> tick the box <span class=\"fakebox\"></span> in front of up to 5 questions, then open the “Compare” tab.",
+   "<b>Reuse:</b> copy the question text or open the original source online."],
+  inSymDesign:"Category",inSymNodes:"Nodes",inNodes:["Person","Organisation / group","Category (role, occupation …)"],inMode:"Two identical shapes = one-mode, different shapes = two-mode (e.g. person – project).",
+  inSymText:"Question text",inSymNd:"Study",inDont:"Don’t show again",inGo:"Let’s go",inClose:"Close",inHint:"You can open this help at any time with “?” next to DE / EN.",
+  toTop:"Back to top",toBottom:"To the bottom",filters:n=>n?`Filters (${n})`:"Filters",
   cite:d=>`Suggested citation: Network Generator Atlas – a catalogue of survey questions for collecting social network data. https://d-w216.github.io/netzwerkgeneratoren/ (accessed ${d}).`,
   contact:"Additions and corrections:"}
 };
 
-/* --- Drei Symbole: Design, Knotenebene, Modus --- */
-const DESIGN_TXT={de:{"Stufe 0":"Stufe 0 · Abgeleitete Verbindung (gemeinsames Merkmal)","Stufe 1":"Stufe 1 · Ego nennt Alteri","Stufe 2":"Stufe 2 · Ego + Alter-Alter-Angaben","Stufe 3":"Stufe 3 · Alteri selbst befragt","Stufe 4":"Stufe 4 · Gesamtnetzwerk"},
- en:{"Stufe 0":"Stage 0 · Derived tie (shared attribute)","Stufe 1":"Stage 1 · Ego names alters","Stufe 2":"Stage 2 · Ego + alter–alter ties","Stufe 3":"Stage 3 · Alters surveyed","Stufe 4":"Stage 4 · Whole network"}};
+/* --- Kategorien (Spalte „design“ im Blatt generatoren) --- */
+const ORDER=["Ähnlichkeit","Affiliation","Ego nennt Alteri","Ego + Alter-Alter","Alteri befragt"];
+const CAT={
+ de:{"Ähnlichkeit":["Ähnlichkeit","Keine erfragte Beziehung: Personen gelten als verbunden, wenn sie ein Merkmal teilen – etwa dasselbe Büro, Stockwerk oder denselben Standort. Die Verbindung entsteht erst in der Auswertung."],
+  "Affiliation":["Affiliation","Erfragt wird die Mitgliedschaft in Gruppen, Projekten oder Veranstaltungen. Daraus entsteht ein zweimodales Netzwerk Person × Gruppe; gemeinsame Mitgliedschaften lassen sich in Verbindungen zwischen Personen umrechnen."],
+  "Ego nennt Alteri":["Ego nennt Alteri","Die befragte Person (Ego) nennt ihre Kontakte (Alteri) – frei aus dem Gedächtnis, entlang vorgegebener Kategorien oder aus einer Namensliste. Ob sich die Genannten untereinander kennen, wird nicht erhoben."],
+  "Ego + Alter-Alter":["Ego + Alter-Alter","Wie „Ego nennt Alteri“, zusätzlich gibt Ego für jedes Paar der Genannten an, ob sie miteinander in Kontakt stehen. Damit lässt sich die Struktur des persönlichen Netzwerks beschreiben (Dichte, Brücken, Cliquen) – allerdings nur aus Egos Sicht."],
+  "Alteri befragt":["Alteri selbst befragt","Die genannten Kontakte werden selbst angesprochen und befragt (Schneeball- oder Mehr-Akteurs-Design). Beziehungen sind so aus beiden Perspektiven belegt, und Angaben über Dritte stammen nicht mehr nur von Ego."]},
+ en:{"Ähnlichkeit":["Similarity","No reported tie: people count as connected if they share an attribute – such as the same office, floor or site. The tie is only created during analysis."],
+  "Affiliation":["Affiliation","Respondents report membership in groups, projects or events. This yields a two-mode person × group network; shared memberships can be converted into ties between people."],
+  "Ego nennt Alteri":["Ego names alters","The respondent (ego) names their contacts (alters) – by free recall, along given categories or from a roster. Whether the alters know each other is not collected."],
+  "Ego + Alter-Alter":["Ego + alter–alter ties","As in “ego names alters”, plus ego reports for each pair of alters whether they are in contact. This describes the structure of the personal network (density, bridges, cliques) – but only from ego’s perspective."],
+  "Alteri befragt":["Alters surveyed","The named contacts are approached and surveyed themselves (snowball or multi-actor design). Ties are thus documented from both sides, and information about third parties no longer comes from ego alone."]}};
+const designLabel=v=>(CAT[lang][v]||[])[0]||tr("design",v)||v;
+const designDesc=v=>(CAT[lang][v]||[])[1]||"";
+
+/* --- Symbole --- */
 const P4=[[16,4],[28,16],[16,28],[4,16]];
 const star=(cls,alt)=>{let s="";if(alt)s+=`<line x1="16" y1="4" x2="28" y2="16" class="${alt}"/><line x1="28" y1="16" x2="16" y2="28" class="${alt}"/><line x1="4" y1="16" x2="16" y2="4" class="${alt}"/>`;
   P4.forEach(([x,y])=>s+=`<line x1="16" y1="16" x2="${x}" y2="${y}" class="l"/>`);P4.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3.3" class="${cls}"/>`);return s+`<circle cx="16" cy="16" r="4" class="e"/>`};
-const bubble=(x,y)=>`<path d="M${x+2} ${y}h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-5l-3 3v-3h-1a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z" class="o"/>`;
+const TRI=[[7,8],[25,8],[16,26]];
 const ICON={
- design:{"Stufe 0":()=>`<line x1="16" y1="16" x2="6" y2="7" class="k"/><line x1="16" y1="16" x2="26" y2="7" class="k"/><line x1="16" y1="16" x2="16" y2="27" class="k"/><rect x="11" y="11" width="10" height="10" rx="2" class="o"/>`+[[6,7],[26,7],[16,27]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.3" class="h"/>`).join(""),
-  "Stufe 1":()=>star("h"),"Stufe 2":()=>star("h","k"),"Stufe 3":()=>star("f","l"),
-  "Stufe 4":()=>`<rect x="1.5" y="1.5" width="29" height="29" rx="6" class="k"/><line x1="9" y1="9" x2="23" y2="9" class="l"/><line x1="9" y1="9" x2="16" y2="17" class="l"/><line x1="23" y1="9" x2="16" y2="17" class="l"/><line x1="16" y1="17" x2="9" y2="24" class="l"/><line x1="16" y1="17" x2="23" y2="24" class="l"/>`+[[9,9],[23,9],[16,17],[9,24],[23,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" class="f"/>`).join("")},
- modus:{}};
+ "Ähnlichkeit":()=>`<line x1="7" y1="8" x2="25" y2="8" class="k"/><line x1="7" y1="8" x2="16" y2="26" class="k"/><line x1="25" y1="8" x2="16" y2="26" class="k"/>`+TRI.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" class="o"/>`).join("")+`<line x1="13" y1="14" x2="19" y2="14" class="q"/><line x1="13" y1="18" x2="19" y2="18" class="q"/>`,
+ "Affiliation":()=>`<line x1="16" y1="16" x2="6" y2="7" class="l"/><line x1="16" y1="16" x2="26" y2="7" class="l"/><line x1="16" y1="16" x2="16" y2="27" class="l"/><rect x="11" y="11" width="10" height="10" rx="2" class="o"/>`+[[6,7],[26,7],[16,27]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.3" class="h"/>`).join(""),
+ "Ego nennt Alteri":()=>star("h"),"Ego + Alter-Alter":()=>star("h","k"),"Alteri befragt":()=>star("f","l")};
+const ND_ICON={
+ "Gesamtnetzwerk":()=>`<rect x="1.5" y="1.5" width="29" height="29" rx="6" class="k"/><line x1="9" y1="9" x2="23" y2="9" class="l"/><line x1="9" y1="9" x2="16" y2="17" class="l"/><line x1="23" y1="9" x2="16" y2="17" class="l"/><line x1="16" y1="17" x2="9" y2="24" class="l"/><line x1="16" y1="17" x2="23" y2="24" class="l"/>`+[[9,9],[23,9],[16,17],[9,24],[23,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" class="f"/>`).join(""),
+ "Stichprobe":()=>[[8,9],[24,9],[16,24]].map(([x,y])=>`<line x1="${x}" y1="${y}" x2="${x-4}" y2="${y+5}" class="l"/><line x1="${x}" y1="${y}" x2="${x+4}" y2="${y+5}" class="l"/><circle cx="${x-4}" cy="${y+5}" r="2" class="h"/><circle cx="${x+4}" cy="${y+5}" r="2" class="h"/><circle cx="${x}" cy="${y}" r="3" class="e"/>`).join("")};
+ND_ICON["Beides"]=()=>ND_ICON.Stichprobe();
 const SHAPE={"Person":(x,y)=>`<circle cx="${x}" cy="${y}" r="4.6" class="o"/>`,
  "Organisation/Gruppe":(x,y)=>`<rect x="${x-4.5}" y="${y-4.5}" width="9" height="9" rx="1.6" class="o"/>`,
  "Thema/Meinung":(x,y)=>`<path d="M${x-4.5} ${y-4.5}h9a1.5 1.5 0 0 1 1.5 1.5v4.5a1.5 1.5 0 0 1-1.5 1.5h-4l-2.5 2.5v-2.5h-2.5a1.5 1.5 0 0 1-1.5-1.5v-4.5a1.5 1.5 0 0 1 1.5-1.5z" class="o"/>`,
  "Objekt/Kategorie":(x,y)=>`<polygon points="${x},${y-5} ${x+5.2},${y+4.2} ${x-5.2},${y+4.2}" class="m"/>`};
-const nodesSvg=(a,b,label)=>{const A=SHAPE[a]||SHAPE.Person,B=SHAPE[b||a]||A;
-  return `<svg class="icon" viewBox="0 0 32 32" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${A(9,9)}${A(9,23)}${B(23,9)}${B(23,23)}</svg>`};
-const svg=(dim,v,label)=>ICON[dim][v]?`<svg class="icon" viewBox="0 0 32 32" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${ICON[dim][v]()}</svg>`:"";
-const designLabel=v=>DESIGN_TXT[lang][v]||v;
+const ic=(body,label)=>`<svg class="icon" viewBox="0 0 32 32" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${body}</svg>`;
+const nodesSvg=(a,b,label)=>{const A=SHAPE[a]||SHAPE.Person,B=SHAPE[b||a]||A;return ic(`${A(9,9)}${A(9,23)}${B(23,9)}${B(23,23)}`,label)};
+const catSvg=v=>ICON[v]?ic(ICON[v](),designLabel(v)):"";
 const MODUS={de:{einmodal:"einmodal",zweimodal:"zweimodal"},en:{einmodal:"one-mode",zweimodal:"two-mode"}};
 const knotenLabel=g=>{const a=tr("knoten",g.ebene),b=g.ebene_2||g.ebene;let s=g.modus==="zweimodal"?`${a} – ${tr("knoten",b)}`:a;
   const d=pick(g,"ebene_2_detail","ebene_2_detail_en");if(d)s+=` (${d})`;return s+" · "+MODUS[lang][g.modus]};
-const icons=g=>`<div class="icons">${svg("design",g.design,designLabel(g.design))}${nodesSvg(g.ebene,g.ebene_2,knotenLabel(g))}</div>`;
 /* Status des Fragetexts: w = wörtlich, s = sinngemäß, f = fehlt (Platzhalter beginnt mit „[“) */
 const textStatus=g=>/^\s*\[/.test(g.fragetext_original)?"f":g.quelle_wortlaut==="sinngemäß"?"s":"w";
 const STSVG={w:`<circle cx="9" cy="9" r="6" class="sw"/>`,s:`<circle cx="9" cy="9" r="6" class="ss"/><path d="M9 3a6 6 0 0 1 0 12z" class="sw"/>`,f:`<circle cx="9" cy="9" r="6" class="sf"/>`};
 const stIcon=s=>`<svg class="st" viewBox="0 0 18 18" role="img" aria-label="${esc(t("st"+s))}"><title>${esc(t("st"+s))}</title>${STSVG[s]}</svg>`;
-const ORDER=["Stufe 0","Stufe 1","Stufe 2","Stufe 3","Stufe 4"];
+const ndBadge=v=>v?`<span class="nd${v==="Gesamtnetzwerk"?" whole":""}">${ND_ICON[v]?`<svg class="icon" viewBox="0 0 32 32" aria-hidden="true">${ND_ICON[v]()}</svg>`:""}${esc(tr("netzwerkdesign",v))}</span>`:"";
+const CHEV=`<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
 
 /* --- Zustand --- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 try{history.scrollRestoration="manual"}catch(e){}
-let lang="de",view="ov",collapsed=new Set(),papAll=false,model,fuseG,fuseP,TR={};
+let lang="de",view="ov",model,fuseG,fuseP,TR={};
+let collapsed=new Set(),opened=new Set(),cmp=[],papAll=false,papGen="",papNd="";
 try{const p=new URLSearchParams(location.search).get("lang");lang=p||localStorage.getItem("ng-lang")||(navigator.language||"de").slice(0,2)}catch(e){}
 if(!UI[lang])lang="de";
+try{cmp=JSON.parse(localStorage.getItem("ng-cmp")||"[]");if(!Array.isArray(cmp))cmp=[]}catch(e){cmp=[]}
 const t=k=>UI[lang][k];
 const tr=(list,v)=>v?(lang==="en"&&TR[list]?.[v])||v:"";
 const pick=(o,de,en)=>(lang==="en"&&o[en])?o[en]:o[de];
+const gname=g=>pick(g,"kurzname","kurzname_en");
+const gById=id=>model.gens.find(g=>g.generator_id===id);
 
 const csvUrl=n=>`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(n)}`;
 async function load(n){const r=await fetch(csvUrl(n));if(!r.ok)throw new Error(t("unreadable")(n));const x=await r.text();
@@ -256,85 +351,146 @@ function build(g,p,n){const issues=[];const G=new Map(clean(g,"generator_id").ma
   return{gens:[...G.values()],paps:[...P.values()].sort((x,y)=>String(y.jahr).localeCompare(String(x.jahr))),issues}}
 
 const cite=p=>`${esc(p.autor_innen)} (${esc(p.jahr)}): ${esc(p.titel)}${p.journal?`. <i>${esc(p.journal)}</i>`:""}${p.band_heft_seiten?`, ${esc(p.band_heft_seiten)}`:""}`;
+const shortCite=p=>{const a=String(p.autor_innen||"").split(";").map(x=>x.split(",")[0].trim()).filter(Boolean);
+  const s=a.length>2?`${a[0]} et al.`:a.join(" & ");return `${esc(s||p.titel)} ${esc(p.jahr)}`};
+const paperUrl=p=>p.doi?`https://doi.org/${p.doi}`:(p.link_open_access||"");
 const link=p=>p.doi?` <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>`:p.link_open_access?` <a href="${esc(p.link_open_access)}" target="_blank" rel="noopener">Link</a>`:"";
 
-function question(g){const missing=/^\s*\[/.test(g.fragetext_original);const trCol=lang==="en"?"fragetext_englisch":"fragetext_deutsch";
-  if(missing){const txt=(lang==="en"&&g.fragetext_englisch)||g.fragetext_original;return `<blockquote class="missing">${esc(txt)}</blockquote>`}
+function question(g){const trCol=lang==="en"?"fragetext_englisch":"fragetext_deutsch";
+  if(textStatus(g)==="f"){const txt=(lang==="en"&&g.fragetext_englisch)||g.fragetext_original;return `<blockquote class="missing">${esc(txt)}</blockquote>`}
   let h=`<blockquote lang="${esc(g.sprache_original||"de")}">${esc(g.fragetext_original)}</blockquote>`;
   if(g.sprache_original!==lang&&g[trCol])h+=`<p class="tr" lang="${lang}"><span class="note">${t("ownTr")}: </span>${esc(g[trCol])}</p>`;return h}
-
-function renderGen(g){const missing=/^\s*\[/.test(g.fragetext_original);
-  const tags=[["relationstyp",g.relationstyp],["erhebungsform",g.erhebungsform]].filter(x=>x[1]).map(([l,v])=>`<span class="tag">${esc(tr(l,v))}</span>`).join("")
-   +(g.quelle_wortlaut&&g.quelle_wortlaut!=="wörtlich"?`<span class="tag w">${t("wording")}: ${esc(tr("wortlaut",g.quelle_wortlaut))}</span>`:"");
-  const uses=g.uses.map(u=>`<li>${cite(u.paper)}${link(u.paper)}${u.anpassung&&u.anpassung!=="original"?` <span class="note">– ${esc(tr("anpassung",u.anpassung))}</span>`:""}${u.fundstelle?` <span class="note">(${esc(u.fundstelle)})</span>`:""}</li>`).join("");
-  const note=pick(g,"anmerkungen","anmerkungen_en");
-  return `<article class="item" id="${esc(g.generator_id)}">
-   <div class="head">${icons(g)}<div class="ttl"><h2>${esc(pick(g,"kurzname","kurzname_en"))}</h2><div class="typ">${esc([designLabel(g.design),knotenLabel(g)].filter(Boolean).join(" · "))}</div></div><span class="id">${esc(g.generator_id)}</span></div>
-   ${question(g)}<div class="tags">${tags}</div>
-   <p class="note">${esc(t("limit")(Number(g.max_nennungen)))}${g.zeitbezug?`, ${t("period")}: ${esc(g.zeitbezug)}`:""}${g.name_interpreter?`. ${t("interp")}: ${esc(g.name_interpreter)}`:""}</p>
-   ${note?`<p class="note">${esc(note)}</p>`:""}
-   <div class="actions">${missing?"":`<button data-copy="${esc(g.generator_id)}">${t("copy")}</button>`}${studyLink(g)}</div>
-   <details class="refs-d"><summary>${t("usedIn")(g.uses.length)}</summary><ul class="refs">${uses||`<li class="note">${esc(unpubNote(g)||t("noLink"))}</li>`}</ul></details></article>`}
 /* Link zur Originalquelle: Studie mit DOI/Open-Access-Link; Vorrang hat eine Verknüpfung, deren Anmerkung „Ursprung“, „Wortlaut zitiert“ oder „Herkunft des Items“ enthält, sonst die früheste Nutzung „original“ */
-const paperUrl=p=>p.doi?`https://doi.org/${p.doi}`:(p.link_open_access||"");
 function studyLink(g){const c=g.uses.filter(u=>paperUrl(u.paper));if(!c.length)return "";
   const u=c.find(x=>/ursprung|wortlaut zitiert|herkunft des items/i.test(x.anmerkung||""))||c.find(x=>!x.anpassung||x.anpassung==="original")||c[0];const p=u.paper;
-  const tip=`${p.autor_innen} (${p.jahr}): ${p.titel}`;
-  return `<a class="btnlink" href="${esc(paperUrl(p))}" target="_blank" rel="noopener" title="${esc(tip)}">${esc(t("study"))} ↗</a>`}
+  return `<a class="btn" href="${esc(paperUrl(p))}" target="_blank" rel="noopener" title="${esc(`${p.autor_innen} (${p.jahr}): ${p.titel}`)}">${esc(t("link"))} ↗</a>`}
 /* Generatoren aus noch unveröffentlichten Erhebungen: Anmerkung beginnt mit „Umfrage: …“ */
 const unpubNote=g=>{const m=/^\s*Umfrage:\s*([^,(.]+)/.exec(g.anmerkungen||"");return m?`${t("unpub")}: ${m[1].trim()}`:""};
+const chip=g=>g.uses.length?`<button type="button" class="chip nomark" data-studies="${esc(g.generator_id)}" title="${esc(t("showStudies")(g.uses.length))}">${t("chip")(g.uses.length)}</button>`:`<span class="chip none" aria-label="0">–</span>`;
+const limits=g=>`${esc(t("limit")(Number(g.max_nennungen)))}${g.zeitbezug?`, ${t("period")}: ${esc(g.zeitbezug)}`:""}${g.name_interpreter?`. ${t("interp")}: ${esc(g.name_interpreter)}`:""}`;
 
-function renderPap(p){const gs=p.gens.map(g=>`<li><a href="#${esc(g.generator_id)}" data-jump="${esc(g.generator_id)}">${esc(pick(g,"kurzname","kurzname_en"))}</a> <span class="note">${esc(g.generator_id)}</span></li>`).join("");
-  return `<article class="item"><div class="head"><div class="ttl"><h2>${esc(p.titel)}</h2></div><span class="id">${esc(p.paper_id)}</span></div>
-   <p class="note" style="margin:.4rem 0 .6rem">${cite(p)}${link(p)}</p>${p.anmerkungen?`<p class="note">${esc(p.anmerkungen)}</p>`:""}
-   <details class="refs-d" open><summary>${p.gens.length} ${p.gens.length===1?t("gen1"):t("genN")}</summary><ul class="refs">${gs}</ul></details></article>`}
-
+/* --- Überblick: Zeile + aufklappbare Details --- */
+function detail(g){const tags=[["relationstyp",g.relationstyp],["erhebungsform",g.erhebungsform]].filter(x=>x[1]).map(([l,v])=>`<span class="tag">${esc(tr(l,v))}</span>`).join("")
+   +(g.quelle_wortlaut&&g.quelle_wortlaut!=="wörtlich"?`<span class="tag w">${t("wording")}: ${esc(tr("wortlaut",g.quelle_wortlaut))}</span>`:"");
+  const note=pick(g,"anmerkungen","anmerkungen_en");
+  const uses=g.uses.map(u=>`<li>${ndBadge(u.paper.netzwerkdesign)} ${cite(u.paper)}${link(u.paper)}${u.anpassung&&u.anpassung!=="original"?` <span class="note">– ${esc(tr("anpassung",u.anpassung))}</span>`:""}${u.fundstelle?` <span class="note">(${esc(u.fundstelle)})</span>`:""}</li>`).join("");
+  return `<div class="typ">${catSvg(g.design)}<span>${esc(designLabel(g.design))} · ${esc(knotenLabel(g))}</span></div>
+   ${question(g)}<div class="tags">${tags}</div><p class="note">${limits(g)}</p>${note?`<p class="note">${esc(note)}</p>`:""}
+   <div class="actions">${g.text==="f"?"":`<button type="button" class="btn nomark" data-copy="${esc(g.generator_id)}">${t("copy")}</button>`}${studyLink(g)}${g.uses.length?`<button type="button" class="btn nomark" data-studies="${esc(g.generator_id)}">${t("showStudies")(g.uses.length)}</button>`:""}</div>
+   <h3>${t("usedIn")(g.uses.length)}</h3><ul class="refs">${uses||`<li class="note">${esc(unpubNote(g)||t("noLink"))}</li>`}</ul>`}
+function row(g){const id=g.generator_id,o=opened.has(id),sel=cmp.includes(id),dis=!sel&&cmp.length>=MAXCMP,st=g.text;
+  const q=`<span class="c-q">${stIcon(st)}${st==="f"?`<span class="qt miss">${t("qMissing")}</span>`:`<span class="qt" lang="${esc(g.sprache_original||"de")}">${esc(g.fragetext_original)}</span>`}</span>`;
+  return `<div class="gen${o?" open":""}" id="${esc(id)}" data-row="${esc(id)}"><div class="ovr">
+   <label class="c-cmp nomark" title="${esc(dis?t("cmpFull"):t("cmpAdd")(gname(g)))}"><input type="checkbox" data-cmp="${esc(id)}"${sel?" checked":""}${dis?" disabled":""} aria-label="${esc(t("cmpAdd")(gname(g)))}"></label>
+   <span>${nodesSvg(g.ebene,g.ebene_2,knotenLabel(g))}</span>
+   <button type="button" class="c-main" aria-expanded="${o}" aria-controls="d-${esc(id)}"><span class="c-name"><span>${esc(gname(g))}</span>${CHEV}</span>${q}</button>
+   <span class="c-rel">${g.relationstyp?`<span class="tag">${esc(tr("relationstyp",g.relationstyp))}</span>`:""}</span><span class="c-form">${esc(tr("erhebungsform",g.erhebungsform))}</span>
+   <span class="c-n">${chip(g)}</span></div>
+   <div class="det" id="d-${esc(id)}"${o?"":" hidden"}>${detail(g)}</div></div>`}
 function renderOv(list,filtered){const links=list.reduce((a,g)=>a+g.uses.length,0);
-  const hd=`<div class="ovr hd"><span>${t("colType")}</span><span>${t("colName")}</span><span class="c-rel">${t("colRel")}</span><span class="c-form">${t("colForm")}</span><span class="c-n">${t("colN")}</span></div>`;
-  const qtext=g=>{const st=textStatus(g);return `<span class="c-q">${stIcon(st)}${st==="f"?`<span class="qt miss">${t("qMissing")}</span>`:`<span class="qt" lang="${esc(g.sprache_original||"de")}">${esc(g.fragetext_original)}</span>`}</span>`};
-  const row=g=>`<a class="ovr" href="#${esc(g.generator_id)}" data-jump="${esc(g.generator_id)}"><span>${nodesSvg(g.ebene,g.ebene_2,knotenLabel(g))}</span><span class="c-main"><span class="c-name">${esc(pick(g,"kurzname","kurzname_en"))}</span>${qtext(g)}</span><span class="c-rel">${g.relationstyp?`<span class="tag">${esc(tr("relationstyp",g.relationstyp))}</span>`:""}</span><span class="c-form">${esc(tr("erhebungsform",g.erhebungsform))}</span><span class="c-n" title="${esc(t("colN"))}">${g.uses.length||"–"}</span></a>`;
+  const hint=`<div class="ov-hint"><span>${CHEV.replace('class="chev"','class="chev" style="margin:0"')}${t("hintRow")}</span><span><span class="fakebox"></span>${t("hintBox")}</span><span><span class="chip" style="pointer-events:none">3 →</span>${t("hintChip")}</span></div>`;
+  const hd=`<div class="ovr hd"><span title="${esc(t("hintBox").replace(/<[^>]+>/g,""))}">${t("colCmp")}</span><span></span><span>${t("colName")}</span><span class="c-rel">${t("colRel")}</span><span class="c-form">${t("colForm")}</span><span class="c-n">${t("colN")}</span></div>`;
   const designs=[...new Set([...ORDER,...list.map(g=>g.design||"–")])];
   const groups=designs.map(d=>{const gs=list.filter(g=>(g.design||"–")===d);if(!gs.length&&(filtered||!ORDER.includes(d)))return "";
-    return `<details class="ov-group" data-d="${esc(d)}"${collapsed.has(d)?"":" open"}><summary><h2>${esc(d==="–"?"–":designLabel(d))}<span class="n">${gs.length}</span></h2></summary>${gs.length?`<div class="ov-table" role="list">${hd}${gs.map(row).join("")}</div>`:`<p class="ov-empty">${t("ovEmpty")}</p>`}</details>`}).join("");
-  return{html:groups,count:t("ovCount")(list.length,links)}}
+    return `<details class="ov-group" data-d="${esc(d)}"${collapsed.has(d)?"":" open"}><summary class="nomark">${catSvg(d)}<h2>${esc(d==="–"?"–":designLabel(d))}<span class="n">${gs.length}</span></h2></summary>
+     ${designDesc(d)?`<p class="ov-desc">${esc(designDesc(d))}</p>`:""}${gs.length?`<div class="ov-table">${hd}${gs.map(row).join("")}</div>`:`<p class="ov-empty">${t("ovEmpty")}</p>`}</details>`}).join("");
+  return{html:(list.length?hint:"")+groups,count:t("ovCount")(list.length,links)}}
+
+/* --- Studien --- */
+function renderPap(p){const gs=p.gens.map(g=>`<li><a href="#${esc(g.generator_id)}" data-jump="${esc(g.generator_id)}">${esc(gname(g))}</a></li>`).join("");
+  return `<article class="item"><div class="head"><h2>${esc(p.titel)}</h2>${ndBadge(p.netzwerkdesign)}</div>
+   <p class="note" style="margin:.4rem 0 .5rem">${cite(p)}${link(p)}</p>${p.anmerkungen?`<p class="note">${esc(p.anmerkungen)}</p>`:""}
+   ${gs?`<ul class="pgens"><li class="note">${p.gens.length} ${p.gens.length===1?t("gen1"):t("genN")}:</li>${gs}</ul>`:""}</article>`}
+
+/* --- Vergleich --- */
+function renderCmp(){const gs=cmp.map(gById).filter(Boolean);
+  if(!gs.length)return{html:`<div class="cmp-empty"><h2 style="font:400 1.25rem var(--serif);color:var(--ink);margin:.2rem 0">${t("cmpEmptyT")}</h2><p>${t("cmpEmpty")}</p>
+   <span class="cmp-demo"><span class="fakebox"></span>${nodesSvg("Person","Person","")}<b style="font-weight:500">${esc(gname(model.gens[0]||{kurzname:"…"}))}</b></span><br><button type="button" class="btn pri" data-goview="ov">${t("cmpBack")}</button></div>`,count:""};
+  const R=[[t("rCat"),g=>`<span class="cmp-cat">${catSvg(g.design)}${esc(designLabel(g.design))}</span>`],
+   [t("rNodes"),g=>`<span class="cmp-cat">${nodesSvg(g.ebene,g.ebene_2,knotenLabel(g))}${esc(knotenLabel(g))}</span>`],
+   [t("rRel"),g=>g.relationstyp?`<span class="tag">${esc(tr("relationstyp",g.relationstyp))}</span>`:"–"],
+   [t("rForm"),g=>esc(tr("erhebungsform",g.erhebungsform))||"–"],
+   [t("rMax"),g=>Number(g.max_nennungen)?`max. ${esc(g.max_nennungen)}`:t("unlimited")],
+   [t("rPeriod"),g=>esc(g.zeitbezug)||"–"],
+   [t("rInterp"),g=>esc(g.name_interpreter)||"–"],
+   [t("rQ"),g=>g.text==="f"?`<span class="cmp-q">${stIcon("f")}<i class="note">${t("qMissing")}</i></span>`:`<div class="cmp-q" lang="${esc(g.sprache_original||"de")}">${stIcon(g.text)}${esc(g.fragetext_original)}</div>`],
+   [t("rTr"),g=>{const c=lang==="en"?"fragetext_englisch":"fragetext_deutsch";return g.text!=="f"&&g.sprache_original!==lang&&g[c]?`<div class="cmp-tr">${esc(g[c])}</div>`:"–"}],
+   [t("rStud"),g=>g.uses.length?`${chip(g)}<ul class="cmp-studs">${g.uses.map(u=>`<li>${ndBadge(u.paper.netzwerkdesign)} ${shortCite(u.paper)}</li>`).join("")}</ul>`:`<span class="note">${esc(unpubNote(g)||t("noLink"))}</span>`],
+   [t("rNote"),g=>esc(pick(g,"anmerkungen","anmerkungen_en"))||"–"]];
+  const head=`<tr><th scope="col"></th>${gs.map(g=>`<th scope="col"><div class="cmp-h"><b>${esc(gname(g))}</b><button type="button" class="cmp-x nomark" data-uncmp="${esc(g.generator_id)}" aria-label="${esc(t("cmpRemove")(gname(g)))}" title="${esc(t("cmpRemove")(gname(g)))}">×</button></div></th>`).join("")}</tr>`;
+  const body=R.map(([l,f])=>`<tr><th scope="row">${esc(l)}</th>${gs.map(g=>`<td>${f(g)}</td>`).join("")}</tr>`).join("");
+  return{html:`<div class="cmp-wrap"><table class="cmp"><thead>${head}</thead><tbody>${body}</tbody></table></div>`,count:t("cmpCount")(gs.length)}}
 
 const FILTERS=["design","ebene","modus","relationstyp","text"];
 function render(){if(!model)return;const q=$("#q").value.trim();const f=Object.fromEntries(FILTERS.map(k=>[k,$("#f-"+k).value]));
-  const pass=g=>Object.entries(f).every(([k,v])=>!v||g[k]===v);let list,n;
-  if(view==="ov"){list=(q?fuseG.search(q).map(r=>r.item):model.gens).filter(pass);n=list.length;const o=renderOv(list,!!q||Object.values(f).some(Boolean));$("#list").innerHTML=o.html;$("#count").textContent=o.count}
-  else if(view==="gen"){list=(q?fuseG.search(q).map(r=>r.item):model.gens).filter(pass);n=list.length;$("#list").innerHTML=list.map(renderGen).join("");$("#count").textContent=`${n} ${n===1?t("gen1"):t("genN")}`}
-  else{const all=(q?fuseP.search(q).map(r=>r.item):model.paps).filter(p=>!Object.values(f).some(Boolean)||p.gens.some(pass));
-    const hidden=(q||papAll)?0:all.filter(p=>!p.gens.length).length;list=hidden?all.filter(p=>p.gens.length):all;n=list.length;
+  const anyF=Object.values(f).some(Boolean),pass=g=>Object.entries(f).every(([k,v])=>!v||g[k]===v);let n=1,html="",count="";
+  $("#controls").hidden=view==="cmp";
+  if(view==="ov"){const list=(q?fuseG.search(q).map(r=>r.item):model.gens).filter(pass);n=list.length;const o=renderOv(list,!!q||anyF);html=o.html;count=o.count}
+  else if(view==="pap"){let base=(q?fuseP.search(q).map(r=>r.item):model.paps).filter(p=>!anyF||p.gens.some(pass));
+    const G=papGen&&gById(papGen);if(G)base=base.filter(p=>p.gens.includes(G));
+    const hidden=(q||papAll||G)?0:base.filter(p=>!p.gens.length).length;let list=hidden?base.filter(p=>p.gens.length):base;
+    const cnt={};list.forEach(p=>{const v=p.netzwerkdesign||"";cnt[v]=(cnt[v]||0)+1});
+    const vals=["Stichprobe","Gesamtnetzwerk","Beides",...Object.keys(cnt).filter(v=>v&&!["Stichprobe","Gesamtnetzwerk","Beides"].includes(v))].filter(v=>cnt[v]);
+    if(papNd&&!cnt[papNd==="-"?"":papNd])papNd="";
+    if(papNd)list=list.filter(p=>(p.netzwerkdesign||"-")===papNd);n=list.length;
+    const segB=(v,lab,c,icon)=>`<button type="button" data-seg="${esc(v)}" aria-pressed="${papNd===v}" title="${esc(t("ndExpl"))}">${icon||""}${esc(lab)} <span class="note">${c}</span></button>`;
+    const seg=vals.length?`<div class="seg nomark">${segB("",t("segAll"),Object.values(cnt).reduce((a,b)=>a+b,0))}${vals.map(v=>segB(v,tr("netzwerkdesign",v),cnt[v],ND_ICON[v]?`<svg class="icon" viewBox="0 0 32 32" aria-hidden="true">${ND_ICON[v]()}</svg>`:"")).join("")}${cnt[""]?segB("-",t("ndNone"),cnt[""]):""}</div>`:"";
+    const banner=G?`<div class="banner nomark"><span>${esc(t("filtGen")(gname(G)))}</span><button type="button" class="btn" data-cleargen>${t("clearFilter")}</button></div>`:"";
     const nUn=model.paps.filter(p=>!p.gens.length).length;
-    const tg=q?"":`<label class="paptoggle"><input type="checkbox" id="pap-all"${papAll?" checked":""}> ${esc(t("papAll")(nUn))}</label>`;
-    $("#list").innerHTML=tg+list.map(renderPap).join("");$("#count").textContent=`${n} ${n===1?t("pap1"):t("papN")}`+(hidden?` · ${t("papHidden")(hidden)}`:"")}
-  if(!n)$("#list").innerHTML=($("#pap-all")?$("#pap-all").closest("label").outerHTML:"")+`<p class="note">${t("empty")}</p>`;
-  if(q)mark($("#list"),q);
-  const nf=FILTERS.filter(k=>$("#f-"+k).value).length;$("#f-toggle").textContent=t("filters")(nf);requestAnimationFrame(navState)}
+    const tg=(q||G)?"":`<label class="paptoggle"><input type="checkbox" id="pap-all"${papAll?" checked":""}> ${esc(t("papAll")(nUn))}</label>`;
+    html=banner+seg+tg+(n?list.map(renderPap).join(""):`<p class="note">${t("empty")}</p>`);n=1;
+    count=`${list.length} ${list.length===1?t("pap1"):t("papN")}`+(hidden?` · ${t("papHidden")(hidden)}`:"")}
+  else{const o=renderCmp();html=o.html;count=o.count}
+  if(!n)html=`<p class="note">${t("empty")}</p>`;
+  $("#list").innerHTML=html;$("#count").textContent=count;
+  if(q&&view!=="cmp")mark($("#list"),q);
+  $("#f-toggle").textContent=t("filters")(FILTERS.filter(k=>$("#f-"+k).value).length);syncCmp();requestAnimationFrame(navState)}
 /* Suchbegriff im Ergebnis markieren (nur Textknoten, keine Attribute) */
 function mark(root,q){const terms=q.toLowerCase().split(/\s+/).filter(w=>w.length>1);if(!terms.length)return;
   const re=new RegExp("("+terms.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi");
-  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest("svg,button,select,label,summary.nohl")?NodeFilter.FILTER_REJECT:re.test(n.nodeValue)?(re.lastIndex=0,NodeFilter.FILTER_ACCEPT):NodeFilter.FILTER_REJECT});
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest("svg,select,.nomark")?NodeFilter.FILTER_REJECT:re.test(n.nodeValue)?(re.lastIndex=0,NodeFilter.FILTER_ACCEPT):NodeFilter.FILTER_REJECT});
   const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
   for(const n of nodes){const span=document.createElement("span");span.innerHTML=esc(n.nodeValue).replace(re,"<mark>$1</mark>");n.replaceWith(...span.childNodes)}}
 
+/* Vergleichsauswahl: Tab-Zähler, Leiste unten, Kästchen sperren ab 5 */
+function saveCmp(){try{localStorage.setItem("ng-cmp",JSON.stringify(cmp))}catch(e){}}
+function syncCmp(){if(model)cmp=cmp.filter(id=>gById(id));const k=cmp.length;
+  $("#tab-cmp").innerHTML=esc(t("tabCmp"))+(k?`<span class="tn">${k}</span>`:"");
+  const bar=$("#cmpbar"),show=k>0&&view!=="cmp";bar.hidden=!show;document.body.classList.toggle("has-bar",show);
+  $("#cb-txt").textContent=t("cmpBar")(k);$("#cb-go").textContent=t("cmpGo");$("#cb-clear").textContent=t("cmpClear");
+  document.querySelectorAll("[data-cmp]").forEach(b=>{const s=cmp.includes(b.dataset.cmp);b.checked=s;b.disabled=!s&&k>=MAXCMP;
+    const g=model&&gById(b.dataset.cmp);if(g)b.closest("label").title=b.disabled?t("cmpFull"):t("cmpAdd")(gname(g))})}
+function toggleCmp(id,on){cmp=cmp.filter(x=>x!==id);if(on&&cmp.length<MAXCMP)cmp.push(id);saveCmp();syncCmp()}
+
 function fillSelects(){for(const k of FILTERS){const s=$("#f-"+k),cur=s.value;const vals=model?[...new Set(model.gens.map(g=>g[k]).filter(Boolean))]:[];
   const lab=v=>k==="design"?designLabel(v):k==="modus"?MODUS[lang][v]:k==="text"?t("st"+v):tr(k==="ebene"?"knoten":k,v);
-  if(k==="text")vals.sort((a,b)=>"wsf".indexOf(a)-"wsf".indexOf(b));else if(k==="design")vals.sort();else vals.sort((a,b)=>lab(a).localeCompare(lab(b),lang));
+  if(k==="text")vals.sort((a,b)=>"wsf".indexOf(a)-"wsf".indexOf(b));else if(k==="design")vals.sort((a,b)=>(ORDER.indexOf(a)+99)%99-(ORDER.indexOf(b)+99)%99);else vals.sort((a,b)=>lab(a).localeCompare(lab(b),lang));
   s.innerHTML=`<option value="">${t("all"+k)}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(lab(v))}</option>`).join("");s.value=cur;s.setAttribute("aria-label",t("all"+k))}}
-function legendHTML(){const sec=(d,hk,lab)=>`<p class="lhead">${t(hk)}</p><div class="lgrid">`+Object.keys(ICON[d]).map(v=>`<div>${svg(d,v,lab(v))}<span>${esc(lab(v))}</span></div>`).join("")+`</div>`;
+function legendHTML(){const cats=`<p class="lhead">${t("hDesign")}</p><div class="ldesc">`+ORDER.map(v=>`<div>${catSvg(v)}<span><b>${esc(designLabel(v))}</b> – ${esc(designDesc(v))}</span></div>`).join("")+`</div>`;
   const ex=[["Person","Person"],["Organisation/Gruppe","Organisation/Gruppe"],["Person","Organisation/Gruppe"],["Person","Thema/Meinung"],["Person","Objekt/Kategorie"],["Organisation/Gruppe","Objekt/Kategorie"]];
   const kn=`<p class="lhead">${t("hEbene")}</p><div class="lgrid">`+ex.map(([x,y])=>{const g={ebene:x,ebene_2:y,modus:x===y?"einmodal":"zweimodal"};const lb=knotenLabel(g);return `<div>${nodesSvg(x,y,lb)}<span>${esc(lb)}</span></div>`}).join("")+`</div>`;
   const st=`<p class="lhead">${t("hText")}</p><div class="lgrid">`+["w","s","f"].map(s=>`<div>${stIcon(s)}<span>${esc(t("st"+s))}</span></div>`).join("")+`</div>`;
-  return sec("design","hDesign",designLabel)+`<p class="note">${esc(t("stage0"))}</p>`+kn+st}
-function fillLegend(){$("#lgrid").innerHTML=legendHTML()}
+  const nd=`<p class="lhead">${t("hNd")}</p><p style="margin:.3rem 0 .9rem">${ndBadge("Stichprobe")} ${ndBadge("Gesamtnetzwerk")}<br><span>${esc(t("ndExpl"))}</span></p>`;
+  return cats+kn+st+nd}
 
 function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
-  $("#q").placeholder=t("search");$("#help-btn").setAttribute("aria-label",t("help"));$("#help-btn").title=t("help");if($("#intro").open||$("#intro").hasAttribute("open"))renderIntro();for(const[id,k]of[["to-top","toTop"],["to-bottom","toBottom"]]){$("#"+id).setAttribute("aria-label",t(k));$("#"+id).title=t(k)}document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
-  fillSelects();fillLegend();if(model)renderFoot();render()}
+  $("#q").placeholder=t("search");$("#help-btn").setAttribute("aria-label",t("help"));$("#help-btn").title=t("help");if($("#intro").open||$("#intro").hasAttribute("open"))renderIntro();
+  for(const[id,k]of[["to-top","toTop"],["to-bottom","toBottom"]]){$("#"+id).setAttribute("aria-label",t(k));$("#"+id).title=t(k)}
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  fillSelects();$("#lgrid").innerHTML=legendHTML();if(model)renderFoot();render()}
 function renderFoot(){const d=new Date().toLocaleDateString(lang==="en"?"en-GB":"de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});
   const c=CONTACT?`<p>${t("contact")} ${/^https?:/.test(CONTACT)?`<a href="${esc(CONTACT)}">${esc(CONTACT)}</a>`:`<a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>`}</p>`:"";
   $("#foot").innerHTML=`<p>${esc(t("foot")(model.gens.length,model.paps.length))}</p><p>${esc(t("cite")(d))}</p>${c}`}
+
+const setView=v=>{view=v;["ov","pap","cmp"].forEach(x=>$("#tab-"+x).setAttribute("aria-selected",v===x));render()};
+/* Generator im Überblick aufklappen und hinscrollen */
+function openGen(id){if(!gById(id))return;$("#q").value="";FILTERS.forEach(k=>$("#f-"+k).value="");opened.add(id);
+  const g=gById(id);collapsed.delete(g.design||"–");setView("ov");
+  requestAnimationFrame(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});
+  history.replaceState(null,"",location.pathname+location.search)}
+function showStudies(id){$("#q").value="";papGen=id;papNd="";setView("pap");window.scrollTo({top:$(".tabs").offsetTop-8,behavior:"auto"})}
+function toggleRow(el){const id=el.dataset.row,o=!opened.has(id);o?opened.add(id):opened.delete(id);el.classList.toggle("open",o);
+  el.querySelector(".det").hidden=!o;el.querySelector(".c-main").setAttribute("aria-expanded",o);requestAnimationFrame(navState)}
 
 async function init(){applyLang();$("#count").textContent=t("loading");
   try{const [g,p,n,u]=await Promise.all(["generatoren","paper","nutzung","uebersetzungen"].map(n=>load(n).catch(e=>n==="uebersetzungen"?[]:Promise.reject(e))));
@@ -345,24 +501,37 @@ async function init(){applyLang();$("#count").textContent=t("loading");
   fuseG=new Fuse(model.gens,{...o,keys:["kurzname","kurzname_en","ebene_2_detail","ebene_2_detail_en","fragetext_original","fragetext_deutsch","fragetext_englisch","anmerkungen","anmerkungen_en","uses.paper.autor_innen","uses.paper.titel"]});
   fuseP=new Fuse(model.paps,{...o,keys:["titel","autor_innen","journal","jahr"]});
   applyLang();const h=decodeURIComponent(location.hash.slice(1));
-  if(/^NG-/.test(h)){setView("gen");document.getElementById(h)?.scrollIntoView()}else if(h==="studien"||h==="studies")setView("pap");else window.scrollTo(0,0);
+  if(/^NG-/.test(h))openGen(h);else if(h==="studien"||h==="studies")setView("pap");else if(h==="vergleich"||h==="compare")setView("cmp");else window.scrollTo(0,0);
   if(location.hash)history.replaceState(null,"",location.pathname+location.search)}
 
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("ng-lang",lang)}catch(e){}
   const u=new URL(location.href);u.searchParams.set("lang",lang);u.hash="";history.replaceState(null,"",u);applyLang()});
 $("#list").addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("ov-group")){d.open?collapsed.delete(d.dataset.d):collapsed.add(d.dataset.d)}},true);
+$("#list").addEventListener("change",e=>{const c=e.target.closest("[data-cmp]");if(c)return toggleCmp(c.dataset.cmp,c.checked);if(e.target.id==="pap-all"){papAll=e.target.checked;render()}});
+$("#list").addEventListener("click",e=>{const T=e.target;let x;
+  if(x=T.closest("[data-copy]")){const g=gById(x.dataset.copy);navigator.clipboard?.writeText(g.fragetext_original).then(()=>{x.textContent=t("copied");setTimeout(()=>x.textContent=t("copy"),1500)});return}
+  if(x=T.closest("[data-studies]"))return showStudies(x.dataset.studies);
+  if(x=T.closest("[data-jump]")){e.preventDefault();return openGen(x.dataset.jump)}
+  if(x=T.closest("[data-uncmp]")){toggleCmp(x.dataset.uncmp,false);return render()}
+  if(T.closest("[data-cleargen]")){papGen="";return render()}
+  if(x=T.closest("[data-seg]")){papNd=x.dataset.seg;return render()}
+  if(x=T.closest("[data-goview]"))return setView(x.dataset.goview);
+  if(T.closest("a,input,label,.det"))return;
+  if(x=T.closest(".gen>.ovr"))toggleRow(x.parentNode)});
 /* --- Willkommens-Popup --- */
-const INTRO_KEY="ng-intro-seen";
+const INTRO_KEY="ng-intro-v2";
 function renderIntro(){const d=$("#intro"),keep=d.querySelector("#in-dont");const chk=keep?keep.checked:true;
   d.innerHTML=`<div class="in-body" id="in-body"><div class="in-head"><h2 id="in-title">${esc(t("inTitle"))}</h2><button type="button" class="in-x" id="in-x" aria-label="${esc(t("inClose"))}">×</button></div>
   <p class="in-lead">${t("inLead")}</p><ol class="in-steps">${t("inSteps").map((x,i)=>`<li><span class="num" aria-hidden="true">${i+1}</span><span>${x}</span></li>`).join("")}</ol>
   <div class="in-sym"><span class="in-h">${esc(t("inSymDesign"))}</span>
-   <div class="in-row">${ORDER.map((d,i)=>`<span>${svg("design",d,designLabel(d))}<span><b>${i}</b> ${esc(t("inStages")[i])}</span></span>`).join("")}</div>
+   <div class="in-row">${ORDER.map(d=>`<span>${catSvg(d)}${esc(designLabel(d))}</span>`).join("")}</div>
    <span class="in-h">${esc(t("inSymNodes"))}</span>
-   <div class="in-row">${["Person","Organisation/Gruppe","Objekt/Kategorie"].map((k,i)=>`<span><svg class="icon nd" viewBox="9 9 14 14" aria-hidden="true">${SHAPE[k](16,16)}</svg>${esc(t("inNodes")[i])}</span>`).join("")}</div>
+   <div class="in-row">${["Person","Organisation/Gruppe","Objekt/Kategorie"].map((k,i)=>`<span><svg class="icon nd-s" viewBox="9 9 14 14" aria-hidden="true">${SHAPE[k](16,16)}</svg>${esc(t("inNodes")[i])}</span>`).join("")}</div>
    <span class="in-note">${esc(t("inMode"))}</span>
    <span class="in-h">${esc(t("inSymText"))}</span>
-   <div class="in-row">${["w","s","f"].map(k=>`<span>${stIcon(k)}${esc(t("st"+k))}</span>`).join("")}</div></div>
+   <div class="in-row">${["w","s","f"].map(k=>`<span>${stIcon(k)}${esc(t("st"+k))}</span>`).join("")}</div>
+   <span class="in-h">${esc(t("inSymNd"))}</span>
+   <div class="in-row"><span>${ndBadge("Stichprobe")}</span><span>${ndBadge("Gesamtnetzwerk")}</span></div></div>
   <p class="in-hint">${esc(t("inHint"))}</p></div>
   <div class="in-foot"><label><input type="checkbox" id="in-dont"${chk?" checked":""}> ${esc(t("inDont"))}</label><button type="button" class="in-go" id="in-go">${esc(t("inGo"))}</button></div>`}
 function openIntro(){const d=$("#intro");renderIntro();if(typeof d.showModal==="function"){if(!d.open)d.showModal()}else d.setAttribute("open","");const B=$("#in-body");if(B)B.scrollTop=0;$("#in-go")?.focus({preventScroll:true});if(B)B.scrollTop=0}
@@ -378,14 +547,9 @@ $("#to-bottom").onclick=()=>window.scrollTo({top:document.documentElement.scroll
 function navState(){const y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;$("#to-top").hidden=y<300;$("#to-bottom").hidden=h<600||y>h-300}
 window.addEventListener("scroll",navState,{passive:true});window.addEventListener("resize",navState);
 $("#f-toggle").onclick=()=>{const c=$(".controls"),o=!c.classList.contains("open");c.classList.toggle("open",o);$("#f-toggle").setAttribute("aria-expanded",o)};
-$("#list").addEventListener("change",e=>{if(e.target.id==="pap-all"){papAll=e.target.checked;render()}});
 $("#q").addEventListener("input",render);FILTERS.forEach(k=>$("#f-"+k).addEventListener("change",render));
-const setView=v=>{view=v;["ov","gen","pap"].forEach(x=>$("#tab-"+x).setAttribute("aria-selected",v===x));render()};
-$("#tab-ov").onclick=()=>setView("ov");$("#tab-gen").onclick=()=>setView("gen");$("#tab-pap").onclick=()=>setView("pap");
-$("#list").addEventListener("click",e=>{const c=e.target.closest("[data-copy]");
-  const L=e.target.closest("[data-link]");if(L){const u=location.origin+location.pathname+"#"+L.dataset.link;navigator.clipboard?.writeText(u).then(()=>{L.textContent=t("linkDone");setTimeout(()=>L.textContent=t("link"),1500)})}
-  if(c){const g=model.gens.find(x=>x.generator_id===c.dataset.copy);navigator.clipboard?.writeText(g.fragetext_original).then(()=>{c.textContent=t("copied");setTimeout(()=>c.textContent=t("copy"),1500)})}
-  const j=e.target.closest("[data-jump]");if(j){e.preventDefault();$("#q").value="";FILTERS.forEach(k=>$("#f-"+k).value="");setView("gen");document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth"});history.replaceState(null,"",location.pathname+location.search)}});
+$("#tab-ov").onclick=()=>setView("ov");$("#tab-pap").onclick=()=>{papGen="";setView("pap")};$("#tab-cmp").onclick=()=>setView("cmp");
+$("#cb-go").onclick=()=>{setView("cmp");window.scrollTo({top:$(".tabs").offsetTop-8})};$("#cb-clear").onclick=()=>{cmp=[];saveCmp();syncCmp()};
 init();
 try{if(!localStorage.getItem(INTRO_KEY))openIntro()}catch(e){openIntro()}
 })();
