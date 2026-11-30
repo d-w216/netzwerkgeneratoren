@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Netzwerkgeneratoren / Network generators</title>
+<meta name="description" content="Katalog von Fragen zur Erhebung sozialer Netzwerke (Namens- und Netzwerkgeneratoren) im Originalwortlaut, mit den Studien, die sie eingesetzt haben. / Catalogue of survey questions for collecting social network data.">
+<meta property="og:title" content="Netzwerkgeneratoren / Network generators">
+<meta property="og:description" content="Fragen zur Erhebung sozialer Netzwerke im Originalwortlaut – mit den Studien, die sie eingesetzt haben.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232C6B70'/%3E%3Cg stroke='%23fff' stroke-width='2'%3E%3Cline x1='9' y1='9' x2='23' y2='9'/%3E%3Cline x1='9' y1='9' x2='16' y2='21'/%3E%3Cline x1='23' y1='9' x2='16' y2='21'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='9' r='3.5'/%3E%3Ccircle cx='23' cy='9' r='3.5'/%3E%3Ccircle cx='16' cy='21' r='3.5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
@@ -23,7 +28,7 @@ h1{font:400 2.1rem/1.15 var(--serif);margin:0 0 .4rem;letter-spacing:-.01em}
 .controls{display:grid;gap:.75rem;margin-bottom:.75rem}
 input[type=search],select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.6rem .75rem;width:100%}
 input:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
 .legend{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}
 .legend summary{cursor:pointer}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.4rem 1rem;margin:.4rem 0 .9rem}.lhead{font-weight:600;color:var(--ink);margin:.75rem 0 0}
@@ -53,7 +58,13 @@ ul.refs{list-style:none;padding:0;margin:.6rem 0 0}ul.refs li{padding:.35rem 0;f
 .actions{display:flex;gap:.75rem;margin-top:.5rem}
 .actions button{font:500 .85rem var(--sans);background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:.35rem .7rem;cursor:pointer}
 .status{padding:1rem;border-radius:8px;background:var(--warn-soft);color:var(--warn);margin-bottom:1rem}
-footer{color:var(--muted);font-size:.85rem;margin-top:3rem}
+footer{color:var(--muted);font-size:.85rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}footer p{margin:.3rem 0}
+.top>div:first-child{min-width:0}
+.ftoggle{display:none;font:500 .9rem var(--sans);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.55rem .8rem;cursor:pointer;justify-self:start}
+.paptoggle{display:flex;gap:.5rem;align-items:center;font-size:.9rem;color:var(--muted);margin:0 0 1rem;cursor:pointer}
+mark{background:var(--warn-soft);color:inherit;border-radius:2px;padding:0 1px}
+@media (max-width:520px){.top{flex-direction:column-reverse;gap:.4rem}.lang{align-self:flex-end;margin-top:0}h1{font-size:1.8rem}}
+@media (max-width:700px){.ftoggle{display:inline-block}.controls .row{display:none}.controls.open .row{display:grid}}
 /* --- Überblick --- */
 .ov-legend{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.25rem 1.1rem .4rem;margin-bottom:1.25rem}
 .ov-legend .lhead{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
@@ -80,11 +91,13 @@ footer{color:var(--muted);font-size:.85rem;margin-top:3rem}
   </div>
   <div class="controls">
     <input id="q" type="search" autocomplete="off">
-    <div class="row">
+    <button type="button" class="ftoggle" id="f-toggle" aria-expanded="false" aria-controls="f-row">Filter</button>
+    <div class="row" id="f-row">
       <select id="f-design"></select>
       <select id="f-ebene"></select>
       <select id="f-modus"></select>
       <select id="f-relationstyp"></select>
+      <select id="f-text"></select>
     </div>
     <details class="legend"><summary data-i="legend">Was bedeuten die Symbole?</summary><div id="lgrid"></div><p class="note" data-i="legendNote"></p></details>
   </div>
@@ -100,7 +113,7 @@ footer{color:var(--muted);font-size:.85rem;margin-top:3rem}
 </main>
 
 <script>
-window.addEventListener("error",function(e){var s=document.getElementById("status");if(s){s.hidden=false;s.textContent="Fehler / Error: "+(e.message||"Skript konnte nicht geladen werden")+(e.filename?" ("+e.filename.split("/").pop()+":"+e.lineno+")":"");}},true);
+window.addEventListener("error",function(e){if(e.target&&e.target!==window&&e.target.tagName!=="SCRIPT")return;var s=document.getElementById("status");if(s){s.hidden=false;s.textContent="Fehler / Error: "+(e.message||"Skript konnte nicht geladen werden")+(e.filename?" ("+e.filename.split("/").pop()+":"+e.lineno+")":"");}},true);
 </script>
 <noscript><p style="padding:1rem">Bitte JavaScript aktivieren / Please enable JavaScript.</p></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -109,6 +122,8 @@ window.addEventListener("error",function(e){var s=document.getElementById("statu
 (function(){
 "use strict";
 const SHEET_ID = "1ItqffWKfLRJe1FDZ9wzfYD3xoCK0J2J-6xvuZzJLSwg";
+/* Kontakt für Ergänzungen (E-Mail-Adresse oder URL). Leer lassen, dann wird keine Kontaktzeile angezeigt. */
+const CONTACT = "";
 
 const UI = {
  de:{title:"Netzwerkgeneratoren",lede:"Fragen zur Erhebung sozialer Netzwerke im Originalwortlaut – mit den Studien, die sie eingesetzt haben.",
@@ -123,7 +138,11 @@ const UI = {
   tabOv:"Überblick",hText:"Fragetext",stw:"wörtlich belegt",sts:"sinngemäß",stf:"fehlt noch",
   ovCount:(g,l)=>`${g} ${g===1?"Generator":"Generatoren"} · ${l} ${l===1?"Verknüpfung":"Verknüpfungen"} zu Studien · sortiert nach Design`,ovEmpty:"Noch kein Generator erfasst.",ovGo:"Eintrag →",
   colType:"Typ",colId:"ID",colName:"Name",colRel:"Relation",colForm:"Erhebung",colText:"Text",colN:"Studien",
-  stage0:"Stufe 0 = keine erfragte Beziehung, sondern ein gemeinsames Merkmal, das nachträglich zu Verbindungen verknüpft wird: Zugehörigkeit (Projekt, Gruppe), Ort (Büro, Stockwerk) oder Eigenschaft."},
+  stage0:"Stufe 0 = keine erfragte Beziehung, sondern ein gemeinsames Merkmal, das nachträglich zu Verbindungen verknüpft wird: Zugehörigkeit (Projekt, Gruppe), Ort (Büro, Stockwerk) oder Eigenschaft.",
+  alltext:"Alle Fragetexte",filters:n=>n?`Filter (${n})`:"Filter",link:"Link kopieren",linkDone:"Link kopiert",
+  unpub:"Unveröffentlichte Erhebung",papAll:n=>`Auch ${n} noch nicht ausgewertete Studien zeigen`,papHidden:n=>`${n} weitere Studien sind noch keinem Generator zugeordnet und ausgeblendet.`,
+  cite:d=>`Zitiervorschlag: Netzwerkgeneratoren – Katalog von Fragen zur Erhebung sozialer Netzwerke. https://d-w216.github.io/netzwerkgeneratoren/ (abgerufen am ${d}).`,
+  contact:"Ergänzungen und Korrekturen:"},
  en:{title:"Network generators",lede:"Survey questions for collecting social network data, in their original wording – with the studies that used them.",
   search:"Search question text, name, author or title",alldesign:"All designs",allebene:"All actor types",allmodus:"One- and two-mode",allrelationstyp:"All relation types",hDesign:"Design: from ego to whole network",hEbene:"Nodes: left the actors, right what they are linked to",hModus:"Mode: what are actors linked to?",
   legend:"What do the symbols mean?",legendNote:"Each title is preceded by two symbols: the design and the node types (same shapes left and right = one-mode, different = two-mode). In the design symbol: black = ego, green = surveyed themselves, empty = named only, dashed line = reported by ego, dashed frame = bounded group with roster.",
@@ -136,7 +155,11 @@ const UI = {
   tabOv:"Overview",hText:"Question text",stw:"verbatim",sts:"paraphrased",stf:"still missing",
   ovCount:(g,l)=>`${g} ${g===1?"generator":"generators"} · ${l} ${l===1?"link":"links"} to studies · sorted by design`,ovEmpty:"No generator recorded yet.",ovGo:"Entry →",
   colType:"Type",colId:"ID",colName:"Name",colRel:"Relation",colForm:"Collection",colText:"Text",colN:"Studies",
-  stage0:"Stage 0 = no reported tie but a shared attribute turned into ties afterwards: affiliation (project, group), location (office, floor) or characteristic."}
+  stage0:"Stage 0 = no reported tie but a shared attribute turned into ties afterwards: affiliation (project, group), location (office, floor) or characteristic.",
+  alltext:"All question texts",filters:n=>n?`Filters (${n})`:"Filters",link:"Copy link",linkDone:"Link copied",
+  unpub:"Unpublished survey",papAll:n=>`Also show ${n} studies not yet analysed`,papHidden:n=>`${n} more studies are not yet linked to a generator and are hidden.`,
+  cite:d=>`Suggested citation: Network generators – a catalogue of survey questions for collecting social network data. https://d-w216.github.io/netzwerkgeneratoren/ (accessed ${d}).`,
+  contact:"Additions and corrections:"}
 };
 
 /* --- Drei Symbole: Design, Knotenebene, Modus --- */
@@ -172,7 +195,8 @@ const ORDER=["Stufe 0","Stufe 1","Stufe 2","Stufe 3","Stufe 4"];
 /* --- Zustand --- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let lang="de",view="ov",collapsed=new Set(),model,fuseG,fuseP,TR={};
+try{history.scrollRestoration="manual"}catch(e){}
+let lang="de",view="ov",collapsed=new Set(),papAll=false,model,fuseG,fuseP,TR={};
 try{const p=new URLSearchParams(location.search).get("lang");lang=p||localStorage.getItem("ng-lang")||(navigator.language||"de").slice(0,2)}catch(e){}
 if(!UI[lang])lang="de";
 const t=k=>UI[lang][k];
@@ -184,7 +208,7 @@ async function load(n){const r=await fetch(csvUrl(n));if(!r.ok)throw new Error(t
   if(x.trim().startsWith("<"))throw new Error(t("noShare"));return Papa.parse(x,{header:true,skipEmptyLines:true}).data}
 const clean=(rows,k)=>rows.map(r=>Object.fromEntries(Object.entries(r).map(([a,b])=>[String(a).trim(),b==null?"":String(b).trim()]))).filter(r=>r[k]);
 
-function build(g,p,n){const issues=[];const G=new Map(clean(g,"generator_id").map(x=>[x.generator_id,{...x,modus:(x.ebene_2&&x.ebene_2!==x.ebene)?"zweimodal":"einmodal",uses:[]}]));
+function build(g,p,n){const issues=[];const G=new Map(clean(g,"generator_id").map(x=>[x.generator_id,{...x,modus:(x.ebene_2&&x.ebene_2!==x.ebene)?"zweimodal":"einmodal",text:textStatus(x),uses:[]}]));
   const P=new Map(clean(p,"paper_id").map(x=>[x.paper_id,{...x,gens:[]}]));
   for(const u of clean(n,"generator_id")){const a=G.get(u.generator_id),b=P.get(u.paper_id);
     if(!a||!b){issues.push(`${u.generator_id} → ${u.paper_id}`);continue}a.uses.push({paper:b,...u});b.gens.push(a)}
@@ -209,8 +233,10 @@ function renderGen(g){const missing=/^\s*\[/.test(g.fragetext_original);
    ${question(g)}<div class="tags">${tags}</div>
    <p class="note">${esc(t("limit")(Number(g.max_nennungen)))}${g.zeitbezug?`, ${t("period")}: ${esc(g.zeitbezug)}`:""}${g.name_interpreter?`. ${t("interp")}: ${esc(g.name_interpreter)}`:""}</p>
    ${note?`<p class="note">${esc(note)}</p>`:""}
-   <div class="actions">${missing?"":`<button data-copy="${esc(g.generator_id)}">${t("copy")}</button>`}</div>
-   <details class="refs-d"><summary>${t("usedIn")(g.uses.length)}</summary><ul class="refs">${uses||`<li class="note">${t("noLink")}</li>`}</ul></details></article>`}
+   <div class="actions">${missing?"":`<button data-copy="${esc(g.generator_id)}">${t("copy")}</button>`}<button data-link="${esc(g.generator_id)}">${t("link")}</button></div>
+   <details class="refs-d"><summary>${t("usedIn")(g.uses.length)}</summary><ul class="refs">${uses||`<li class="note">${esc(unpubNote(g)||t("noLink"))}</li>`}</ul></details></article>`}
+/* Generatoren aus noch unveröffentlichten Erhebungen: Anmerkung beginnt mit „Umfrage: …“ */
+const unpubNote=g=>{const m=/^\s*Umfrage:\s*([^,(.]+)/.exec(g.anmerkungen||"");return m?`${t("unpub")}: ${m[1].trim()}`:""};
 
 function renderPap(p){const gs=p.gens.map(g=>`<li><a href="#${esc(g.generator_id)}" data-jump="${esc(g.generator_id)}">${esc(pick(g,"kurzname","kurzname_en"))}</a> <span class="note">${esc(g.generator_id)}</span></li>`).join("");
   return `<article class="item"><div class="head"><div class="ttl"><h2>${esc(p.titel)}</h2></div><span class="id">${esc(p.paper_id)}</span></div>
@@ -223,19 +249,31 @@ function renderOv(list,filtered){const links=list.reduce((a,g)=>a+g.uses.length,
   const designs=[...new Set([...ORDER,...list.map(g=>g.design||"–")])];
   const groups=designs.map(d=>{const gs=list.filter(g=>(g.design||"–")===d);if(!gs.length&&(filtered||!ORDER.includes(d)))return "";
     return `<details class="ov-group" data-d="${esc(d)}"${collapsed.has(d)?"":" open"}><summary><h2>${esc(d==="–"?"–":designLabel(d))}<span class="n">${gs.length}</span></h2></summary>${gs.length?`<div class="ov-table" role="list">${hd}${gs.map(row).join("")}</div>`:`<p class="ov-empty">${t("ovEmpty")}</p>`}</details>`}).join("");
-  return{html:`<div class="ov-legend">${legendHTML()}</div>${groups}`,count:t("ovCount")(list.length,links)}}
+  return{html:groups,count:t("ovCount")(list.length,links)}}
 
-const FILTERS=["design","ebene","modus","relationstyp"];
+const FILTERS=["design","ebene","modus","relationstyp","text"];
 function render(){if(!model)return;const q=$("#q").value.trim();const f=Object.fromEntries(FILTERS.map(k=>[k,$("#f-"+k).value]));
   const pass=g=>Object.entries(f).every(([k,v])=>!v||g[k]===v);let list,n;
-  document.querySelector(".legend").hidden=view==="ov";
   if(view==="ov"){list=(q?fuseG.search(q).map(r=>r.item):model.gens).filter(pass);n=list.length;const o=renderOv(list,!!q||Object.values(f).some(Boolean));$("#list").innerHTML=o.html;$("#count").textContent=o.count}
   else if(view==="gen"){list=(q?fuseG.search(q).map(r=>r.item):model.gens).filter(pass);n=list.length;$("#list").innerHTML=list.map(renderGen).join("");$("#count").textContent=`${n} ${n===1?t("gen1"):t("genN")}`}
-  else{list=(q?fuseP.search(q).map(r=>r.item):model.paps).filter(p=>!Object.values(f).some(Boolean)||p.gens.some(pass));n=list.length;$("#list").innerHTML=list.map(renderPap).join("");$("#count").textContent=`${n} ${n===1?t("pap1"):t("papN")}`}
-  if(!n)$("#list").innerHTML=`<p class="note">${t("empty")}</p>`}
+  else{const all=(q?fuseP.search(q).map(r=>r.item):model.paps).filter(p=>!Object.values(f).some(Boolean)||p.gens.some(pass));
+    const hidden=(q||papAll)?0:all.filter(p=>!p.gens.length).length;list=hidden?all.filter(p=>p.gens.length):all;n=list.length;
+    const nUn=model.paps.filter(p=>!p.gens.length).length;
+    const tg=q?"":`<label class="paptoggle"><input type="checkbox" id="pap-all"${papAll?" checked":""}> ${esc(t("papAll")(nUn))}</label>`;
+    $("#list").innerHTML=tg+list.map(renderPap).join("");$("#count").textContent=`${n} ${n===1?t("pap1"):t("papN")}`+(hidden?` · ${t("papHidden")(hidden)}`:"")}
+  if(!n)$("#list").innerHTML=($("#pap-all")?$("#pap-all").closest("label").outerHTML:"")+`<p class="note">${t("empty")}</p>`;
+  if(q)mark($("#list"),q);
+  const nf=FILTERS.filter(k=>$("#f-"+k).value).length;$("#f-toggle").textContent=t("filters")(nf)}
+/* Suchbegriff im Ergebnis markieren (nur Textknoten, keine Attribute) */
+function mark(root,q){const terms=q.toLowerCase().split(/\s+/).filter(w=>w.length>1);if(!terms.length)return;
+  const re=new RegExp("("+terms.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi");
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest("svg,button,select,label,summary.nohl")?NodeFilter.FILTER_REJECT:re.test(n.nodeValue)?(re.lastIndex=0,NodeFilter.FILTER_ACCEPT):NodeFilter.FILTER_REJECT});
+  const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
+  for(const n of nodes){const span=document.createElement("span");span.innerHTML=esc(n.nodeValue).replace(re,"<mark>$1</mark>");n.replaceWith(...span.childNodes)}}
 
 function fillSelects(){for(const k of FILTERS){const s=$("#f-"+k),cur=s.value;const vals=model?[...new Set(model.gens.map(g=>g[k]).filter(Boolean))]:[];
-  const lab=v=>k==="design"?designLabel(v):k==="modus"?MODUS[lang][v]:tr(k==="ebene"?"knoten":k,v);vals.sort((a,b)=>lab(a).localeCompare(lab(b),lang));
+  const lab=v=>k==="design"?designLabel(v):k==="modus"?MODUS[lang][v]:k==="text"?t("st"+v):tr(k==="ebene"?"knoten":k,v);
+  if(k==="text")vals.sort((a,b)=>"wsf".indexOf(a)-"wsf".indexOf(b));else if(k==="design")vals.sort();else vals.sort((a,b)=>lab(a).localeCompare(lab(b),lang));
   s.innerHTML=`<option value="">${t("all"+k)}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(lab(v))}</option>`).join("");s.value=cur;s.setAttribute("aria-label",t("all"+k))}}
 function legendHTML(){const sec=(d,hk,lab)=>`<p class="lhead">${t(hk)}</p><div class="lgrid">`+Object.keys(ICON[d]).map(v=>`<div>${svg(d,v,lab(v))}<span>${esc(lab(v))}</span></div>`).join("")+`</div>`;
   const ex=[["Person","Person"],["Organisation/Gruppe","Organisation/Gruppe"],["Person","Organisation/Gruppe"],["Person","Thema/Meinung"],["Person","Objekt/Kategorie"],["Organisation/Gruppe","Objekt/Kategorie"]];
@@ -246,28 +284,35 @@ function fillLegend(){$("#lgrid").innerHTML=legendHTML()}
 
 function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
   $("#q").placeholder=t("search");document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
-  fillSelects();fillLegend();if(model)$("#foot").textContent=t("foot")(model.gens.length,model.paps.length);render()}
+  fillSelects();fillLegend();if(model)renderFoot();render()}
+function renderFoot(){const d=new Date().toLocaleDateString(lang==="en"?"en-GB":"de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});
+  const c=CONTACT?`<p>${t("contact")} ${/^https?:/.test(CONTACT)?`<a href="${esc(CONTACT)}">${esc(CONTACT)}</a>`:`<a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>`}</p>`:"";
+  $("#foot").innerHTML=`<p>${esc(t("foot")(model.gens.length,model.paps.length))}</p><p>${esc(t("cite")(d))}</p>${c}`}
 
 async function init(){applyLang();$("#count").textContent=t("loading");
   try{const [g,p,n,u]=await Promise.all(["generatoren","paper","nutzung","uebersetzungen"].map(n=>load(n).catch(e=>n==="uebersetzungen"?[]:Promise.reject(e))));
     for(const r of clean(u,"liste")){(TR[r.liste]=TR[r.liste]||{})[r.de]=r.en}model=build(g,p,n)}
   catch(e){$("#count").textContent="";$("#status").hidden=false;$("#status").textContent=e.message;return}
   if(model.issues.length){$("#status").hidden=false;$("#status").textContent=`${t("issues")}: ${model.issues.join("; ")}`}
-  const o={threshold:.35,ignoreLocation:true};
+  const o={threshold:.2,ignoreLocation:true,minMatchCharLength:2};
   fuseG=new Fuse(model.gens,{...o,keys:["kurzname","kurzname_en","ebene_2_detail","ebene_2_detail_en","fragetext_original","fragetext_deutsch","fragetext_englisch","anmerkungen","anmerkungen_en","uses.paper.autor_innen","uses.paper.titel"]});
   fuseP=new Fuse(model.paps,{...o,keys:["titel","autor_innen","journal","jahr"]});
   applyLang();const h=decodeURIComponent(location.hash.slice(1));
-  if(/^NG-/.test(h)){setView("gen");document.getElementById(h)?.scrollIntoView()}else if(h==="studien"||h==="studies")setView("pap")}
+  if(/^NG-/.test(h)){setView("gen");document.getElementById(h)?.scrollIntoView()}else if(h==="studien"||h==="studies")setView("pap");else window.scrollTo(0,0);
+  if(location.hash)history.replaceState(null,"",location.pathname+location.search)}
 
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("ng-lang",lang)}catch(e){}
-  const u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u);applyLang()});
+  const u=new URL(location.href);u.searchParams.set("lang",lang);u.hash="";history.replaceState(null,"",u);applyLang()});
 $("#list").addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("ov-group")){d.open?collapsed.delete(d.dataset.d):collapsed.add(d.dataset.d)}},true);
+$("#f-toggle").onclick=()=>{const c=$(".controls"),o=!c.classList.contains("open");c.classList.toggle("open",o);$("#f-toggle").setAttribute("aria-expanded",o)};
+$("#list").addEventListener("change",e=>{if(e.target.id==="pap-all"){papAll=e.target.checked;render()}});
 $("#q").addEventListener("input",render);FILTERS.forEach(k=>$("#f-"+k).addEventListener("change",render));
 const setView=v=>{view=v;["ov","gen","pap"].forEach(x=>$("#tab-"+x).setAttribute("aria-selected",v===x));render()};
 $("#tab-ov").onclick=()=>setView("ov");$("#tab-gen").onclick=()=>setView("gen");$("#tab-pap").onclick=()=>setView("pap");
 $("#list").addEventListener("click",e=>{const c=e.target.closest("[data-copy]");
+  const L=e.target.closest("[data-link]");if(L){const u=location.origin+location.pathname+"#"+L.dataset.link;navigator.clipboard?.writeText(u).then(()=>{L.textContent=t("linkDone");setTimeout(()=>L.textContent=t("link"),1500)})}
   if(c){const g=model.gens.find(x=>x.generator_id===c.dataset.copy);navigator.clipboard?.writeText(g.fragetext_original).then(()=>{c.textContent=t("copied");setTimeout(()=>c.textContent=t("copy"),1500)})}
-  const j=e.target.closest("[data-jump]");if(j){e.preventDefault();$("#q").value="";FILTERS.forEach(k=>$("#f-"+k).value="");setView("gen");document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth"});history.replaceState(null,"","#"+j.dataset.jump)}});
+  const j=e.target.closest("[data-jump]");if(j){e.preventDefault();$("#q").value="";FILTERS.forEach(k=>$("#f-"+k).value="");setView("gen");document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth"});history.replaceState(null,"",location.pathname+location.search)}});
 init();
 })();
 </script>
