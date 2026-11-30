@@ -54,6 +54,19 @@ ul.refs{list-style:none;padding:0;margin:.6rem 0 0}ul.refs li{padding:.35rem 0;f
 .actions button{font:500 .85rem var(--sans);background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:.35rem .7rem;cursor:pointer}
 .status{padding:1rem;border-radius:8px;background:var(--warn-soft);color:var(--warn);margin-bottom:1rem}
 footer{color:var(--muted);font-size:.85rem;margin-top:3rem}
+/* --- Überblick --- */
+.ov-legend{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.25rem 1.1rem .4rem;margin-bottom:1.25rem}
+.ov-legend .lhead{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ov-legend .lgrid{font-size:.88rem}
+.ov-group h2{font:400 1.3rem/1.3 var(--serif);margin:1.4rem 0 .5rem}.ov-group h2 .n{font:400 .85rem var(--sans);color:var(--muted);margin-left:.4rem}
+.ov-table{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ovr{display:grid;grid-template-columns:32px 56px minmax(0,1fr) 150px 120px 22px 40px 72px;gap:.6rem;align-items:center;padding:.55rem .9rem;border-bottom:1px solid var(--line);font-size:.9rem}
+.ovr:last-child{border-bottom:0}.ovr.hd{font-size:.75rem;font-weight:600;color:var(--muted);padding-top:.45rem;padding-bottom:.45rem}
+.ovr .icon{width:26px;height:26px}.ovr .c-id,.ovr .c-form{color:var(--muted);font-size:.82rem}.ovr .c-n{font-variant-numeric:tabular-nums;text-align:right}
+.ovr .c-name{font-weight:500}.ovr .c-go{white-space:nowrap;font-weight:500;font-size:.85rem;text-align:right}
+.st{width:18px;height:18px;flex:none}.st .sw{fill:var(--alter)}.st .ss{fill:none;stroke:var(--alter);stroke-width:1.6}.st .sf{fill:none;stroke:var(--warn);stroke-width:1.6;stroke-dasharray:3 2}
+.ov-empty{border:1px dashed var(--line);border-radius:10px;padding:.8rem 1rem;color:var(--muted);font-size:.9rem;margin:0}
+@media (max-width:700px){.ovr{grid-template-columns:28px minmax(0,1fr) 20px auto}.ovr .c-id,.ovr .c-rel,.ovr .c-form,.ovr .c-n{display:none}.ovr.hd{display:none}}
 </style>
 </head>
 <body>
@@ -75,7 +88,8 @@ footer{color:var(--muted);font-size:.85rem;margin-top:3rem}
     <details class="legend"><summary data-i="legend">Was bedeuten die Symbole?</summary><div id="lgrid"></div><p class="note" data-i="legendNote"></p></details>
   </div>
   <div class="tabs" role="tablist">
-    <button role="tab" id="tab-gen" aria-selected="true" data-i="tabGen">Generatoren</button>
+    <button role="tab" id="tab-ov" aria-selected="true" data-i="tabOv">Überblick</button>
+    <button role="tab" id="tab-gen" aria-selected="false" data-i="tabGen">Generatoren</button>
     <button role="tab" id="tab-pap" aria-selected="false" data-i="tabPap">Studien</button>
   </div>
   <div id="status" class="status" hidden></div>
@@ -104,7 +118,11 @@ const UI = {
   limit:n=>n?`max. ${n} Nennungen`:"Nennungen unbegrenzt",period:"Zeitraum",interp:"Nachfragen",copy:"Fragetext kopieren",copied:"Kopiert",
   wording:"Wortlaut",empty:"Keine Treffer. Suchbegriff kürzen oder Filter zurücksetzen.",issues:"Hinweis für die Datenpflege",
   noShare:"Das Sheet ist nicht freigegeben. In Google Sheets: Teilen → „Jeder mit dem Link“ → Betrachter.",unreadable:n=>`Tabellenblatt „${n}“ nicht lesbar.`,
-  foot:(g,p)=>`${g} Generatoren, ${p} Studien. Daten live aus Google Sheets.`,ownTr:"Übersetzung"},
+  foot:(g,p)=>`${g} Generatoren, ${p} Studien. Daten live aus Google Sheets.`,ownTr:"Übersetzung",
+  tabOv:"Überblick",hText:"Fragetext",stw:"wörtlich belegt",sts:"sinngemäß",stf:"fehlt noch",
+  ovCount:(g,l)=>`${g} ${g===1?"Generator":"Generatoren"} · ${l} ${l===1?"Verknüpfung":"Verknüpfungen"} zu Studien · sortiert nach Design`,ovEmpty:"Noch kein Generator erfasst.",ovGo:"Eintrag →",
+  colType:"Typ",colId:"ID",colName:"Name",colRel:"Relation",colForm:"Erhebung",colText:"Text",colN:"Studien",
+  stage0:"Stufe 0 = keine Beziehung zwischen Akteuren, sondern Zugehörigkeit (z. B. Projekt, Gruppe), die zum Netz verknüpft wird."},
  en:{title:"Network generators",lede:"Survey questions for collecting social network data, in their original wording – with the studies that used them.",
   search:"Search question text, name, author or title",alldesign:"All designs",allebene:"All actor types",allmodus:"One- and two-mode",allrelationstyp:"All relation types",hDesign:"Design: from ego to whole network",hEbene:"Nodes: left the actors, right what they are linked to",hModus:"Mode: what are actors linked to?",
   legend:"What do the symbols mean?",legendNote:"Each title is preceded by two symbols: the design and the node types (same shapes left and right = one-mode, different = two-mode). In the design symbol: black = ego, green = surveyed themselves, empty = named only, dashed line = reported by ego, dashed frame = bounded group with roster.",
@@ -113,18 +131,23 @@ const UI = {
   limit:n=>n?`max. ${n} names`:"no limit on names",period:"Period",interp:"Follow-up items",copy:"Copy question",copied:"Copied",
   wording:"Wording",empty:"No results. Shorten your search or reset the filters.",issues:"Note for data maintenance",
   noShare:"The sheet is not shared. In Google Sheets: Share → “Anyone with the link” → Viewer.",unreadable:n=>`Sheet “${n}” could not be read.`,
-  foot:(g,p)=>`${g} generators, ${p} studies. Live data from Google Sheets.`,ownTr:"Translation"}
+  foot:(g,p)=>`${g} generators, ${p} studies. Live data from Google Sheets.`,ownTr:"Translation",
+  tabOv:"Overview",hText:"Question text",stw:"verbatim",sts:"paraphrased",stf:"still missing",
+  ovCount:(g,l)=>`${g} ${g===1?"generator":"generators"} · ${l} ${l===1?"link":"links"} to studies · sorted by design`,ovEmpty:"No generator recorded yet.",ovGo:"Entry →",
+  colType:"Type",colId:"ID",colName:"Name",colRel:"Relation",colForm:"Collection",colText:"Text",colN:"Studies",
+  stage0:"Stage 0 = no tie between actors but affiliation (e.g. project, group) that is turned into a network."}
 };
 
 /* --- Drei Symbole: Design, Knotenebene, Modus --- */
-const DESIGN_TXT={de:{"Stufe 1":"Stufe 1 · Ego nennt Alteri","Stufe 2":"Stufe 2 · Ego + Alter-Alter-Angaben","Stufe 3":"Stufe 3 · Alteri selbst befragt","Stufe 4":"Stufe 4 · Gesamtnetzwerk"},
- en:{"Stufe 1":"Stage 1 · Ego names alters","Stufe 2":"Stage 2 · Ego + alter–alter ties","Stufe 3":"Stage 3 · Alters surveyed","Stufe 4":"Stage 4 · Whole network"}};
+const DESIGN_TXT={de:{"Stufe 0":"Stufe 0 · Affiliation (Zugehörigkeit)","Stufe 1":"Stufe 1 · Ego nennt Alteri","Stufe 2":"Stufe 2 · Ego + Alter-Alter-Angaben","Stufe 3":"Stufe 3 · Alteri selbst befragt","Stufe 4":"Stufe 4 · Gesamtnetzwerk"},
+ en:{"Stufe 0":"Stage 0 · Affiliation (membership)","Stufe 1":"Stage 1 · Ego names alters","Stufe 2":"Stage 2 · Ego + alter–alter ties","Stufe 3":"Stage 3 · Alters surveyed","Stufe 4":"Stage 4 · Whole network"}};
 const P4=[[16,4],[28,16],[16,28],[4,16]];
 const star=(cls,alt)=>{let s="";if(alt)s+=`<line x1="16" y1="4" x2="28" y2="16" class="${alt}"/><line x1="28" y1="16" x2="16" y2="28" class="${alt}"/><line x1="4" y1="16" x2="16" y2="4" class="${alt}"/>`;
   P4.forEach(([x,y])=>s+=`<line x1="16" y1="16" x2="${x}" y2="${y}" class="l"/>`);P4.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3.3" class="${cls}"/>`);return s+`<circle cx="16" cy="16" r="4" class="e"/>`};
 const bubble=(x,y)=>`<path d="M${x+2} ${y}h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-5l-3 3v-3h-1a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z" class="o"/>`;
 const ICON={
- design:{"Stufe 1":()=>star("h"),"Stufe 2":()=>star("h","k"),"Stufe 3":()=>star("f","l"),
+ design:{"Stufe 0":()=>`<line x1="16" y1="16" x2="6" y2="7" class="k"/><line x1="16" y1="16" x2="26" y2="7" class="k"/><line x1="16" y1="16" x2="16" y2="27" class="k"/><rect x="11" y="11" width="10" height="10" rx="2" class="o"/>`+[[6,7],[26,7],[16,27]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.3" class="h"/>`).join(""),
+  "Stufe 1":()=>star("h"),"Stufe 2":()=>star("h","k"),"Stufe 3":()=>star("f","l"),
   "Stufe 4":()=>`<rect x="1.5" y="1.5" width="29" height="29" rx="6" class="k"/><line x1="9" y1="9" x2="23" y2="9" class="l"/><line x1="9" y1="9" x2="16" y2="17" class="l"/><line x1="23" y1="9" x2="16" y2="17" class="l"/><line x1="16" y1="17" x2="9" y2="24" class="l"/><line x1="16" y1="17" x2="23" y2="24" class="l"/>`+[[9,9],[23,9],[16,17],[9,24],[23,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" class="f"/>`).join("")},
  modus:{}};
 const SHAPE={"Person":(x,y)=>`<circle cx="${x}" cy="${y}" r="4.6" class="o"/>`,
@@ -139,11 +162,16 @@ const MODUS={de:{einmodal:"einmodal",zweimodal:"zweimodal"},en:{einmodal:"one-mo
 const knotenLabel=g=>{const a=tr("knoten",g.ebene),b=g.ebene_2||g.ebene;let s=g.modus==="zweimodal"?`${a} – ${tr("knoten",b)}`:a;
   const d=pick(g,"ebene_2_detail","ebene_2_detail_en");if(d)s+=` (${d})`;return s+" · "+MODUS[lang][g.modus]};
 const icons=g=>`<div class="icons">${svg("design",g.design,designLabel(g.design))}${nodesSvg(g.ebene,g.ebene_2,knotenLabel(g))}</div>`;
+/* Status des Fragetexts: w = wörtlich, s = sinngemäß, f = fehlt (Platzhalter beginnt mit „[“) */
+const textStatus=g=>/^\s*\[/.test(g.fragetext_original)?"f":g.quelle_wortlaut==="sinngemäß"?"s":"w";
+const STSVG={w:`<circle cx="9" cy="9" r="6" class="sw"/>`,s:`<circle cx="9" cy="9" r="6" class="ss"/><path d="M9 3a6 6 0 0 1 0 12z" class="sw"/>`,f:`<circle cx="9" cy="9" r="6" class="sf"/>`};
+const stIcon=s=>`<svg class="st" viewBox="0 0 18 18" role="img" aria-label="${esc(t("st"+s))}"><title>${esc(t("st"+s))}</title>${STSVG[s]}</svg>`;
+const ORDER=["Stufe 0","Stufe 1","Stufe 2","Stufe 3","Stufe 4"];
 
 /* --- Zustand --- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let lang="de",view="gen",model,fuseG,fuseP,TR={};
+let lang="de",view="ov",model,fuseG,fuseP,TR={};
 try{const p=new URLSearchParams(location.search).get("lang");lang=p||localStorage.getItem("ng-lang")||(navigator.language||"de").slice(0,2)}catch(e){}
 if(!UI[lang])lang="de";
 const t=k=>UI[lang][k];
@@ -188,20 +216,32 @@ function renderPap(p){const gs=p.gens.map(g=>`<li><a href="#${esc(g.generator_id
    <p class="note" style="margin:.4rem 0 .6rem">${cite(p)}${link(p)}</p>${p.anmerkungen?`<p class="note">${esc(p.anmerkungen)}</p>`:""}
    <details class="refs-d" open><summary>${p.gens.length} ${p.gens.length===1?t("gen1"):t("genN")}</summary><ul class="refs">${gs}</ul></details></article>`}
 
+function renderOv(list,filtered){const links=list.reduce((a,g)=>a+g.uses.length,0);
+  const hd=`<div class="ovr hd"><span>${t("colType")}</span><span class="c-id">${t("colId")}</span><span>${t("colName")}</span><span class="c-rel">${t("colRel")}</span><span class="c-form">${t("colForm")}</span><span>${t("colText")}</span><span class="c-n">${t("colN")}</span><span></span></div>`;
+  const row=g=>`<div class="ovr"><span>${nodesSvg(g.ebene,g.ebene_2,knotenLabel(g))}</span><span class="c-id">${esc(g.generator_id)}</span><span class="c-name">${esc(pick(g,"kurzname","kurzname_en"))}</span><span class="c-rel">${g.relationstyp?`<span class="tag">${esc(tr("relationstyp",g.relationstyp))}</span>`:""}</span><span class="c-form">${esc(tr("erhebungsform",g.erhebungsform))}</span><span>${stIcon(textStatus(g))}</span><span class="c-n">${g.uses.length||"–"}</span><a class="c-go" href="#${esc(g.generator_id)}" data-jump="${esc(g.generator_id)}">${t("ovGo")}</a></div>`;
+  const designs=[...new Set([...ORDER,...list.map(g=>g.design||"–")])];
+  const groups=designs.map(d=>{const gs=list.filter(g=>(g.design||"–")===d);if(!gs.length&&(filtered||!ORDER.includes(d)))return "";
+    return `<section class="ov-group"><h2>${esc(d==="–"?"–":designLabel(d))}<span class="n">${gs.length}</span></h2>${gs.length?`<div class="ov-table" role="list">${hd}${gs.map(row).join("")}</div>`:`<p class="ov-empty">${t("ovEmpty")}</p>`}</section>`}).join("");
+  return{html:`<div class="ov-legend">${legendHTML()}</div>${groups}`,count:t("ovCount")(list.length,links)}}
+
 const FILTERS=["design","ebene","modus","relationstyp"];
 function render(){if(!model)return;const q=$("#q").value.trim();const f=Object.fromEntries(FILTERS.map(k=>[k,$("#f-"+k).value]));
   const pass=g=>Object.entries(f).every(([k,v])=>!v||g[k]===v);let list,n;
-  if(view==="gen"){list=(q?fuseG.search(q).map(r=>r.item):model.gens).filter(pass);n=list.length;$("#list").innerHTML=list.map(renderGen).join("");$("#count").textContent=`${n} ${n===1?t("gen1"):t("genN")}`}
+  document.querySelector(".legend").hidden=view==="ov";
+  if(view==="ov"){list=(q?fuseG.search(q).map(r=>r.item):model.gens).filter(pass);n=list.length;const o=renderOv(list,!!q||Object.values(f).some(Boolean));$("#list").innerHTML=o.html;$("#count").textContent=o.count}
+  else if(view==="gen"){list=(q?fuseG.search(q).map(r=>r.item):model.gens).filter(pass);n=list.length;$("#list").innerHTML=list.map(renderGen).join("");$("#count").textContent=`${n} ${n===1?t("gen1"):t("genN")}`}
   else{list=(q?fuseP.search(q).map(r=>r.item):model.paps).filter(p=>!Object.values(f).some(Boolean)||p.gens.some(pass));n=list.length;$("#list").innerHTML=list.map(renderPap).join("");$("#count").textContent=`${n} ${n===1?t("pap1"):t("papN")}`}
   if(!n)$("#list").innerHTML=`<p class="note">${t("empty")}</p>`}
 
 function fillSelects(){for(const k of FILTERS){const s=$("#f-"+k),cur=s.value;const vals=model?[...new Set(model.gens.map(g=>g[k]).filter(Boolean))]:[];
   const lab=v=>k==="design"?designLabel(v):k==="modus"?MODUS[lang][v]:tr(k==="ebene"?"knoten":k,v);vals.sort((a,b)=>lab(a).localeCompare(lab(b),lang));
   s.innerHTML=`<option value="">${t("all"+k)}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(lab(v))}</option>`).join("");s.value=cur;s.setAttribute("aria-label",t("all"+k))}}
-function fillLegend(){const sec=(d,hk,lab)=>`<p class="lhead">${t(hk)}</p><div class="lgrid">`+Object.keys(ICON[d]).map(v=>`<div>${svg(d,v,lab(v))}<span>${esc(lab(v))}</span></div>`).join("")+`</div>`;
+function legendHTML(){const sec=(d,hk,lab)=>`<p class="lhead">${t(hk)}</p><div class="lgrid">`+Object.keys(ICON[d]).map(v=>`<div>${svg(d,v,lab(v))}<span>${esc(lab(v))}</span></div>`).join("")+`</div>`;
   const ex=[["Person","Person"],["Organisation/Gruppe","Organisation/Gruppe"],["Person","Organisation/Gruppe"],["Person","Thema/Meinung"],["Person","Objekt/Kategorie"],["Organisation/Gruppe","Objekt/Kategorie"]];
   const kn=`<p class="lhead">${t("hEbene")}</p><div class="lgrid">`+ex.map(([x,y])=>{const g={ebene:x,ebene_2:y,modus:x===y?"einmodal":"zweimodal"};const lb=knotenLabel(g);return `<div>${nodesSvg(x,y,lb)}<span>${esc(lb)}</span></div>`}).join("")+`</div>`;
-  $("#lgrid").innerHTML=sec("design","hDesign",designLabel)+kn}
+  const st=`<p class="lhead">${t("hText")}</p><div class="lgrid">`+["w","s","f"].map(s=>`<div>${stIcon(s)}<span>${esc(t("st"+s))}</span></div>`).join("")+`</div>`;
+  return sec("design","hDesign",designLabel)+`<p class="note">${esc(t("stage0"))}</p>`+kn+st}
+function fillLegend(){$("#lgrid").innerHTML=legendHTML()}
 
 function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
   $("#q").placeholder=t("search");document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
@@ -215,16 +255,17 @@ async function init(){applyLang();$("#count").textContent=t("loading");
   const o={threshold:.35,ignoreLocation:true};
   fuseG=new Fuse(model.gens,{...o,keys:["kurzname","kurzname_en","ebene_2_detail","ebene_2_detail_en","fragetext_original","fragetext_deutsch","fragetext_englisch","anmerkungen","anmerkungen_en","uses.paper.autor_innen","uses.paper.titel"]});
   fuseP=new Fuse(model.paps,{...o,keys:["titel","autor_innen","journal","jahr"]});
-  applyLang();if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()}
+  applyLang();const h=decodeURIComponent(location.hash.slice(1));
+  if(/^NG-/.test(h)){setView("gen");document.getElementById(h)?.scrollIntoView()}else if(h==="studien"||h==="studies")setView("pap")}
 
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("ng-lang",lang)}catch(e){}
   const u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u);applyLang()});
 $("#q").addEventListener("input",render);FILTERS.forEach(k=>$("#f-"+k).addEventListener("change",render));
-const setView=v=>{view=v;$("#tab-gen").setAttribute("aria-selected",v==="gen");$("#tab-pap").setAttribute("aria-selected",v==="pap");render()};
-$("#tab-gen").onclick=()=>setView("gen");$("#tab-pap").onclick=()=>setView("pap");
+const setView=v=>{view=v;["ov","gen","pap"].forEach(x=>$("#tab-"+x).setAttribute("aria-selected",v===x));render()};
+$("#tab-ov").onclick=()=>setView("ov");$("#tab-gen").onclick=()=>setView("gen");$("#tab-pap").onclick=()=>setView("pap");
 $("#list").addEventListener("click",e=>{const c=e.target.closest("[data-copy]");
   if(c){const g=model.gens.find(x=>x.generator_id===c.dataset.copy);navigator.clipboard?.writeText(g.fragetext_original).then(()=>{c.textContent=t("copied");setTimeout(()=>c.textContent=t("copy"),1500)})}
-  const j=e.target.closest("[data-jump]");if(j){e.preventDefault();$("#q").value="";setView("gen");document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth"});history.replaceState(null,"","#"+j.dataset.jump)}});
+  const j=e.target.closest("[data-jump]");if(j){e.preventDefault();$("#q").value="";FILTERS.forEach(k=>$("#f-"+k).value="");setView("gen");document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth"});history.replaceState(null,"","#"+j.dataset.jump)}});
 init();
 })();
 </script>
