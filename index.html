@@ -56,28 +56,30 @@ summary{cursor:pointer;color:var(--muted);font-size:.9rem}
 ul.refs{list-style:none;padding:0;margin:.6rem 0 0}ul.refs li{padding:.35rem 0;font-size:.92rem;border-bottom:1px dashed var(--line)}ul.refs li:last-child{border:0}
 .note{color:var(--muted);font-size:.85rem}a{color:var(--accent)}
 .actions{display:flex;gap:.75rem;margin-top:.5rem}
+.actions .btnlink{font:500 .85rem var(--sans);border:1px solid var(--line);color:var(--accent);border-radius:6px;padding:.35rem .7rem;text-decoration:none;display:inline-flex;align-items:center}.actions .btnlink:hover{border-color:var(--accent)}
 .actions button{font:500 .85rem var(--sans);background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:.35rem .7rem;cursor:pointer}
 .status{padding:1rem;border-radius:8px;background:var(--warn-soft);color:var(--warn);margin-bottom:1rem}
 footer{color:var(--muted);font-size:.85rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}footer p{margin:.3rem 0}
 .top>div:first-child{min-width:0}
 .topctl{display:flex;gap:.5rem;align-items:center;flex:none;margin-top:.4rem}.topctl .lang{margin-top:0}
 .helpbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 .95rem var(--sans);cursor:pointer;padding:0}.helpbtn:hover{color:var(--accent);border-color:var(--accent)}
-dialog#intro{border:0;border-radius:14px;padding:30px 32px 26px;width:calc(100% - 2rem);max-width:540px;box-sizing:border-box;background:var(--surface);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+dialog#intro{border:0;border-radius:14px;padding:0;width:calc(100% - 2rem);max-width:560px;max-height:calc(100vh - 2rem);box-sizing:border-box;background:var(--surface);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.25);overflow:hidden}
+dialog#intro[open]{display:flex;flex-direction:column}.in-body{padding:24px 28px 6px;overflow:auto;flex:1 1 auto;min-height:0}
 dialog#intro::backdrop{background:rgba(18,24,30,.45)}
-.in-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem}
-.in-head h2{margin:0;font:400 1.6rem/1.2 var(--serif)}
+.in-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.7rem}
+.in-head h2{margin:0;font:400 1.45rem/1.2 var(--serif)}
 .in-x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:1.15rem;line-height:1;cursor:pointer;padding:0}
-.in-lead{margin:0 0 1rem;font-size:.95rem;line-height:1.55}.in-lead b,.in-steps b{font-weight:600}
-.in-steps{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;gap:.75rem;font-size:.9rem;line-height:1.5}
-.in-steps li{display:flex;gap:.75rem;align-items:flex-start}.in-steps .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.82rem;display:flex;align-items:center;justify-content:center}
-.in-sym{display:flex;flex-direction:column;gap:.5rem;font-size:.82rem;color:var(--ink);background:var(--paper);border-radius:8px;padding:.75rem .9rem;margin-bottom:1rem}
-.in-h{font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.in-row{display:flex;flex-wrap:wrap;gap:.4rem 1rem}.in-row>span{display:flex;align-items:center;gap:.4rem}
-.in-sym .icon{width:26px;height:26px}.in-sym .icon.nd{width:20px;height:20px;flex:none}.in-sym .st{width:14px;height:14px}.in-sym b{font-weight:600}.in-note{font-size:.75rem;color:var(--muted)}
-.in-foot{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+.in-lead{margin:0 0 .8rem;font-size:.92rem;line-height:1.5}.in-lead b,.in-steps b{font-weight:600}
+.in-steps{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-direction:column;gap:.5rem;font-size:.88rem;line-height:1.45}
+.in-steps li{display:flex;gap:.75rem;align-items:flex-start}.in-steps .num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.in-sym{display:grid;grid-template-columns:auto 1fr;gap:.45rem .9rem;align-items:start;font-size:.8rem;color:var(--ink);background:var(--paper);border-radius:8px;padding:.65rem .8rem;margin-bottom:.6rem}
+.in-h{font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:.35rem;white-space:nowrap}.in-row{display:flex;flex-wrap:wrap;gap:.25rem .9rem}.in-row>span{display:flex;align-items:center;gap:.4rem}
+.in-sym .icon{width:24px;height:24px}.in-sym .icon.nd{width:20px;height:20px;flex:none}.in-sym .st{width:14px;height:14px}.in-sym b{font-weight:600}.in-note{font-size:.72rem;color:var(--muted);grid-column:2;margin-top:-.2rem}
+.in-foot{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;flex:none;padding:12px 28px 16px;border-top:1px solid var(--line);background:var(--surface)}
 .in-foot label{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted);cursor:pointer}.in-foot input{width:16px;height:16px;accent-color:var(--accent)}
 .in-go{font:500 .95rem var(--sans);background:var(--accent);color:var(--surface);border:0;border-radius:8px;padding:.7rem 1.4rem;min-height:44px;cursor:pointer}
-.in-hint{margin:.9rem 0 0;font-size:.75rem;color:var(--muted)}
-@media (max-width:520px){dialog#intro{margin:auto 0 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;padding:22px 20px 24px;max-height:92vh;overflow:auto}.in-head h2{font-size:1.35rem}.in-go{flex:1}}
+.in-hint{margin:0 0 .4rem;font-size:.72rem;color:var(--muted)}
+@media (max-width:520px){dialog#intro{margin:auto 0 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;max-height:92vh}.in-body{padding:20px 18px 6px}.in-foot{padding:10px 18px 14px}.in-sym{grid-template-columns:1fr}.in-note{grid-column:1}.in-h{padding-top:.2rem}.in-head h2{font-size:1.35rem}.in-go{flex:1}}
 .ftoggle{display:none;font:500 .9rem var(--sans);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.55rem .8rem;cursor:pointer;justify-self:start}
 .paptoggle{display:flex;gap:.5rem;align-items:center;font-size:.9rem;color:var(--muted);margin:0 0 1rem;cursor:pointer}
 mark{background:var(--warn-soft);color:inherit;border-radius:2px;padding:0 1px}
@@ -171,9 +173,9 @@ const UI = {
   stage0:"Stufe 0 = keine erfragte Beziehung, sondern ein gemeinsames Merkmal, das nachträglich zu Verbindungen verknüpft wird: Zugehörigkeit (Projekt, Gruppe), Ort (Büro, Stockwerk) oder Eigenschaft.",
   alltext:"Alle Fragetexte",help:"Hilfe",inTitle:"Willkommen beim Netzwerkgeneratoren-Atlas",
   inLead:"Ein Katalog der Fragen, mit denen soziale Netzwerke erhoben werden – im Originalwortlaut und mit den Studien, die sie eingesetzt haben. Hilfreich, wenn Sie einen <b>Fragebogen bauen</b>, <b>Fragen vergleichen</b> oder <b>passende Studien finden</b> wollen.",
-  inSteps:["<b>Überblick:</b> alle Fragen, sortiert von der einfachen Zugehörigkeit (Stufe 0) bis zum Gesamtnetzwerk (Stufe 4). Eine Zeile anklicken öffnet den ausführlichen Eintrag.","<b>Suchen &amp; filtern:</b> nach Stichwort, Relation (z. B. Rat, Wissen) oder nur nach wörtlich belegten Fragen.","<b>Übernehmen:</b> Fragetext kopieren oder einen Link zum Eintrag teilen."],
-  inSymDesign:"Design: wie weit reicht das Netz?",inStages:["Gemeinsames Merkmal","Ego nennt Alteri","+ Alter-Alter-Angaben","Alteri selbst befragt","Gesamtnetzwerk"],
-  inSymNodes:"Knoten",inNodes:["Person","Organisation / Gruppe","Kategorie (Rolle, Beruf …)"],inMode:"Zwei gleiche Formen = einmodal, verschiedene = zweimodal (z. B. Person – Projekt).",inSymText:"Fragetext",inDont:"Nicht mehr anzeigen",inGo:"Los geht’s",inClose:"Schließen",inHint:"Diese Hilfe finden Sie jederzeit über „?“ oben neben DE / EN.",qMissing:"Wortlaut fehlt noch",toTop:"Nach oben",toBottom:"Nach unten",filters:n=>n?`Filter (${n})`:"Filter",link:"Link kopieren",linkDone:"Link kopiert",
+  inSteps:["<b>Überblick:</b> alle Fragen, sortiert von der einfachen Zugehörigkeit (Stufe 0) bis zum Gesamtnetzwerk (Stufe 4). Eine Zeile anklicken öffnet den ausführlichen Eintrag.","<b>Suchen &amp; filtern:</b> nach Stichwort, Relation (z. B. Rat, Wissen) oder nur nach wörtlich belegten Fragen.","<b>Übernehmen:</b> Fragetext kopieren oder die Originalquelle online öffnen."],
+  inSymDesign:"Design",inStages:["Gemeinsames Merkmal","Ego nennt Alteri","+ Alter-Alter-Angaben","Alteri selbst befragt","Gesamtnetzwerk"],
+  inSymNodes:"Knoten",inNodes:["Person","Organisation / Gruppe","Kategorie (Rolle, Beruf …)"],inMode:"Zwei gleiche Formen = einmodal, verschiedene = zweimodal (z. B. Person – Projekt).",inSymText:"Fragetext",inDont:"Nicht mehr anzeigen",inGo:"Los geht’s",inClose:"Schließen",inHint:"Diese Hilfe finden Sie jederzeit über „?“ oben neben DE / EN.",qMissing:"Wortlaut fehlt noch",toTop:"Nach oben",toBottom:"Nach unten",filters:n=>n?`Filter (${n})`:"Filter",link:"Link kopieren",linkDone:"Link kopiert",study:"Originalquelle",
   unpub:"Unveröffentlichte Erhebung",papAll:n=>`Auch ${n} noch nicht ausgewertete Studien zeigen`,papHidden:n=>`${n} weitere Studien sind noch keinem Generator zugeordnet und ausgeblendet.`,
   cite:d=>`Zitiervorschlag: Netzwerkgeneratoren-Atlas – Katalog von Fragen zur Erhebung sozialer Netzwerke. https://d-w216.github.io/netzwerkgeneratoren/ (abgerufen am ${d}).`,
   contact:"Ergänzungen und Korrekturen:"},
@@ -192,9 +194,9 @@ const UI = {
   stage0:"Stage 0 = no reported tie but a shared attribute turned into ties afterwards: affiliation (project, group), location (office, floor) or characteristic.",
   alltext:"All question texts",help:"Help",inTitle:"Welcome to the Network Generator Atlas",
   inLead:"A catalogue of the questions used to collect social network data – in their original wording and with the studies that used them. Useful when you want to <b>build a questionnaire</b>, <b>compare questions</b> or <b>find suitable studies</b>.",
-  inSteps:["<b>Overview:</b> all questions, sorted from simple affiliation (stage 0) to the whole network (stage 4). Click a row to open the full entry.","<b>Search &amp; filter:</b> by keyword, relation (e.g. advice, knowledge) or verbatim questions only.","<b>Reuse:</b> copy the question text or share a link to the entry."],
-  inSymDesign:"Design: how far does the network reach?",inStages:["Shared attribute","Ego names alters","+ alter–alter ties","Alters surveyed","Whole network"],
-  inSymNodes:"Nodes",inNodes:["Person","Organisation / group","Category (role, occupation …)"],inMode:"Two identical shapes = one-mode, different shapes = two-mode (e.g. person – project).",inSymText:"Question text",inDont:"Don’t show again",inGo:"Let’s go",inClose:"Close",inHint:"You can open this help at any time with “?” next to DE / EN.",qMissing:"Wording still missing",toTop:"Back to top",toBottom:"To the bottom",filters:n=>n?`Filters (${n})`:"Filters",link:"Copy link",linkDone:"Link copied",
+  inSteps:["<b>Overview:</b> all questions, sorted from simple affiliation (stage 0) to the whole network (stage 4). Click a row to open the full entry.","<b>Search &amp; filter:</b> by keyword, relation (e.g. advice, knowledge) or verbatim questions only.","<b>Reuse:</b> copy the question text or open the original source online."],
+  inSymDesign:"Design",inStages:["Shared attribute","Ego names alters","+ alter–alter ties","Alters surveyed","Whole network"],
+  inSymNodes:"Nodes",inNodes:["Person","Organisation / group","Category (role, occupation …)"],inMode:"Two identical shapes = one-mode, different shapes = two-mode (e.g. person – project).",inSymText:"Question text",inDont:"Don’t show again",inGo:"Let’s go",inClose:"Close",inHint:"You can open this help at any time with “?” next to DE / EN.",qMissing:"Wording still missing",toTop:"Back to top",toBottom:"To the bottom",filters:n=>n?`Filters (${n})`:"Filters",link:"Copy link",linkDone:"Link copied",study:"Original source",
   unpub:"Unpublished survey",papAll:n=>`Also show ${n} studies not yet analysed`,papHidden:n=>`${n} more studies are not yet linked to a generator and are hidden.`,
   cite:d=>`Suggested citation: Network Generator Atlas – a catalogue of survey questions for collecting social network data. https://d-w216.github.io/netzwerkgeneratoren/ (accessed ${d}).`,
   contact:"Additions and corrections:"}
@@ -271,8 +273,14 @@ function renderGen(g){const missing=/^\s*\[/.test(g.fragetext_original);
    ${question(g)}<div class="tags">${tags}</div>
    <p class="note">${esc(t("limit")(Number(g.max_nennungen)))}${g.zeitbezug?`, ${t("period")}: ${esc(g.zeitbezug)}`:""}${g.name_interpreter?`. ${t("interp")}: ${esc(g.name_interpreter)}`:""}</p>
    ${note?`<p class="note">${esc(note)}</p>`:""}
-   <div class="actions">${missing?"":`<button data-copy="${esc(g.generator_id)}">${t("copy")}</button>`}<button data-link="${esc(g.generator_id)}">${t("link")}</button></div>
+   <div class="actions">${missing?"":`<button data-copy="${esc(g.generator_id)}">${t("copy")}</button>`}${studyLink(g)}</div>
    <details class="refs-d"><summary>${t("usedIn")(g.uses.length)}</summary><ul class="refs">${uses||`<li class="note">${esc(unpubNote(g)||t("noLink"))}</li>`}</ul></details></article>`}
+/* Link zur Originalquelle: Studie mit DOI/Open-Access-Link; Vorrang hat eine Verknüpfung, deren Anmerkung „Ursprung“, „Wortlaut zitiert“ oder „Herkunft des Items“ enthält, sonst die früheste Nutzung „original“ */
+const paperUrl=p=>p.doi?`https://doi.org/${p.doi}`:(p.link_open_access||"");
+function studyLink(g){const c=g.uses.filter(u=>paperUrl(u.paper));if(!c.length)return "";
+  const u=c.find(x=>/ursprung|wortlaut zitiert|herkunft des items/i.test(x.anmerkung||""))||c.find(x=>!x.anpassung||x.anpassung==="original")||c[0];const p=u.paper;
+  const tip=`${p.autor_innen} (${p.jahr}): ${p.titel}`;
+  return `<a class="btnlink" href="${esc(paperUrl(p))}" target="_blank" rel="noopener" title="${esc(tip)}">${esc(t("study"))} ↗</a>`}
 /* Generatoren aus noch unveröffentlichten Erhebungen: Anmerkung beginnt mit „Umfrage: …“ */
 const unpubNote=g=>{const m=/^\s*Umfrage:\s*([^,(.]+)/.exec(g.anmerkungen||"");return m?`${t("unpub")}: ${m[1].trim()}`:""};
 
@@ -346,7 +354,7 @@ $("#list").addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.clas
 /* --- Willkommens-Popup --- */
 const INTRO_KEY="ng-intro-seen";
 function renderIntro(){const d=$("#intro"),keep=d.querySelector("#in-dont");const chk=keep?keep.checked:true;
-  d.innerHTML=`<div class="in-head"><h2 id="in-title">${esc(t("inTitle"))}</h2><button type="button" class="in-x" id="in-x" aria-label="${esc(t("inClose"))}">×</button></div>
+  d.innerHTML=`<div class="in-body" id="in-body"><div class="in-head"><h2 id="in-title">${esc(t("inTitle"))}</h2><button type="button" class="in-x" id="in-x" aria-label="${esc(t("inClose"))}">×</button></div>
   <p class="in-lead">${t("inLead")}</p><ol class="in-steps">${t("inSteps").map((x,i)=>`<li><span class="num" aria-hidden="true">${i+1}</span><span>${x}</span></li>`).join("")}</ol>
   <div class="in-sym"><span class="in-h">${esc(t("inSymDesign"))}</span>
    <div class="in-row">${ORDER.map((d,i)=>`<span>${svg("design",d,designLabel(d))}<span><b>${i}</b> ${esc(t("inStages")[i])}</span></span>`).join("")}</div>
@@ -355,9 +363,9 @@ function renderIntro(){const d=$("#intro"),keep=d.querySelector("#in-dont");cons
    <span class="in-note">${esc(t("inMode"))}</span>
    <span class="in-h">${esc(t("inSymText"))}</span>
    <div class="in-row">${["w","s","f"].map(k=>`<span>${stIcon(k)}${esc(t("st"+k))}</span>`).join("")}</div></div>
-  <div class="in-foot"><label><input type="checkbox" id="in-dont"${chk?" checked":""}> ${esc(t("inDont"))}</label><button type="button" class="in-go" id="in-go">${esc(t("inGo"))}</button></div>
-  <p class="in-hint">${esc(t("inHint"))}</p>`}
-function openIntro(){const d=$("#intro");renderIntro();if(typeof d.showModal==="function"){if(!d.open)d.showModal()}else d.setAttribute("open","");d.scrollTop=0;$("#in-go")?.focus({preventScroll:true});d.scrollTop=0}
+  <p class="in-hint">${esc(t("inHint"))}</p></div>
+  <div class="in-foot"><label><input type="checkbox" id="in-dont"${chk?" checked":""}> ${esc(t("inDont"))}</label><button type="button" class="in-go" id="in-go">${esc(t("inGo"))}</button></div>`}
+function openIntro(){const d=$("#intro");renderIntro();if(typeof d.showModal==="function"){if(!d.open)d.showModal()}else d.setAttribute("open","");const B=$("#in-body");if(B)B.scrollTop=0;$("#in-go")?.focus({preventScroll:true});if(B)B.scrollTop=0}
 function closeIntro(){const d=$("#intro");if(typeof d.close==="function"&&d.open)d.close();else{d.removeAttribute("open");onIntroClose()}}
 function onIntroClose(){try{$("#in-dont")?.checked?localStorage.setItem(INTRO_KEY,"1"):localStorage.removeItem(INTRO_KEY)}catch(e){}$("#help-btn").focus({preventScroll:true})}
 $("#intro").addEventListener("click",e=>{const d=$("#intro");if(e.target.id==="in-go"||e.target.id==="in-x")return closeIntro();
