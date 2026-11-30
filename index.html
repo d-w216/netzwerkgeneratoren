@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Netzwerkgeneratoren / Network generators</title>
-<meta name="description" content="Katalog von Fragen zur Erhebung sozialer Netzwerke (Namens- und Netzwerkgeneratoren) im Originalwortlaut, mit den Studien, die sie eingesetzt haben. / Catalogue of survey questions for collecting social network data.">
-<meta property="og:title" content="Netzwerkgeneratoren / Network generators">
+<title>Netzwerkgeneratoren-Atlas / Network Generator Atlas</title>
+<meta name="description" content="Netzwerkgeneratoren-Atlas: Katalog von Fragen zur Erhebung sozialer Netzwerke (Namens- und Netzwerkgeneratoren) im Originalwortlaut, mit den Studien, die sie eingesetzt haben. / Catalogue of survey questions for collecting social network data.">
+<meta property="og:title" content="Netzwerkgeneratoren-Atlas / Network Generator Atlas">
 <meta property="og:description" content="Fragen zur Erhebung sozialer Netzwerke im Originalwortlaut – mit den Studien, die sie eingesetzt haben.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232C6B70'/%3E%3Cg stroke='%23fff' stroke-width='2'%3E%3Cline x1='9' y1='9' x2='23' y2='9'/%3E%3Cline x1='9' y1='9' x2='16' y2='21'/%3E%3Cline x1='23' y1='9' x2='16' y2='21'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='9' r='3.5'/%3E%3Ccircle cx='23' cy='9' r='3.5'/%3E%3Ccircle cx='16' cy='21' r='3.5'/%3E%3C/g%3E%3C/svg%3E">
@@ -70,7 +70,9 @@ dialog#intro::backdrop{background:rgba(18,24,30,.45)}
 .in-lead{margin:0 0 1rem;font-size:.95rem;line-height:1.55}.in-lead b,.in-steps b{font-weight:600}
 .in-steps{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;gap:.75rem;font-size:.9rem;line-height:1.5}
 .in-steps li{display:flex;gap:.75rem;align-items:flex-start}.in-steps .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.82rem;display:flex;align-items:center;justify-content:center}
-.in-sym{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.82rem;color:var(--muted);background:var(--paper);border-radius:8px;padding:.6rem .75rem;margin-bottom:1rem}.in-sym span{display:flex;align-items:center;gap:.4rem}
+.in-sym{display:flex;flex-direction:column;gap:.5rem;font-size:.82rem;color:var(--ink);background:var(--paper);border-radius:8px;padding:.75rem .9rem;margin-bottom:1rem}
+.in-h{font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.in-row{display:flex;flex-wrap:wrap;gap:.4rem 1rem}.in-row>span{display:flex;align-items:center;gap:.4rem}
+.in-sym .icon{width:26px;height:26px}.in-sym .icon.nd{width:20px;height:20px;flex:none}.in-sym .st{width:14px;height:14px}.in-sym b{font-weight:600}.in-note{font-size:.75rem;color:var(--muted)}
 .in-foot{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
 .in-foot label{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted);cursor:pointer}.in-foot input{width:16px;height:16px;accent-color:var(--accent)}
 .in-go{font:500 .95rem var(--sans);background:var(--accent);color:var(--surface);border:0;border-radius:8px;padding:.7rem 1.4rem;min-height:44px;cursor:pointer}
@@ -107,7 +109,7 @@ a.ovr{cursor:pointer}a.ovr:hover{background:var(--accent-soft)}a.ovr:hover .c-na
 <body>
 <main class="wrap">
   <div class="top">
-    <div><h1 data-i="title">Netzwerkgeneratoren</h1><p class="lede" data-i="lede">Fragen zur Erhebung sozialer Netzwerke im Originalwortlaut – mit den Studien, die sie eingesetzt haben.</p></div>
+    <div><h1 data-i="title">Netzwerkgeneratoren-Atlas</h1><p class="lede" data-i="lede">Fragen zur Erhebung sozialer Netzwerke im Originalwortlaut – mit den Studien, die sie eingesetzt haben.</p></div>
     <div class="topctl">
       <button type="button" class="helpbtn" id="help-btn" aria-haspopup="dialog">?</button>
       <div class="lang" role="group" aria-label="Sprache / Language">
@@ -154,7 +156,7 @@ const SHEET_ID = "1ItqffWKfLRJe1FDZ9wzfYD3xoCK0J2J-6xvuZzJLSwg";
 const CONTACT = "";
 
 const UI = {
- de:{title:"Netzwerkgeneratoren",lede:"Fragen zur Erhebung sozialer Netzwerke im Originalwortlaut – mit den Studien, die sie eingesetzt haben.",
+ de:{title:"Netzwerkgeneratoren-Atlas",lede:"Fragen zur Erhebung sozialer Netzwerke im Originalwortlaut – mit den Studien, die sie eingesetzt haben.",
   search:"Suche in Fragetext, Name, Autor:in oder Titel",alldesign:"Alle Designs",allebene:"Alle Akteurstypen",allmodus:"Ein- und zweimodal",allrelationstyp:"Alle Relationstypen",hDesign:"Design: von Ego zum Gesamtnetzwerk",hEbene:"Knoten: links Akteure, rechts womit sie verbunden sind",hModus:"Modus: womit sind Akteure verbunden?",
   legend:"Was bedeuten die Symbole?",legendNote:"Vor jedem Titel stehen zwei Symbole: das Design und die Knotentypen (gleiche Formen links und rechts = einmodal, verschiedene = zweimodal). Im Design-Symbol: schwarz = Ego, grün = selbst befragt, leer = nur genannt, gestrichelte Linie = von Ego berichtet, gestrichelter Rahmen = abgegrenzte Gruppe mit Namensliste.",
   tabGen:"Generatoren",tabPap:"Studien",gen1:"Generator",genN:"Generatoren",pap1:"Studie",papN:"Studien",loading:"Daten werden geladen …",
@@ -167,14 +169,15 @@ const UI = {
   ovCount:(g,l)=>`${g} ${g===1?"Generator":"Generatoren"} · ${l} ${l===1?"Verknüpfung":"Verknüpfungen"} zu Studien · sortiert nach Design`,ovEmpty:"Noch kein Generator erfasst.",ovGo:"Eintrag →",
   colType:"Typ",colId:"ID",colName:"Name",colRel:"Relation",colForm:"Erhebung",colText:"Text",colN:"Studien",
   stage0:"Stufe 0 = keine erfragte Beziehung, sondern ein gemeinsames Merkmal, das nachträglich zu Verbindungen verknüpft wird: Zugehörigkeit (Projekt, Gruppe), Ort (Büro, Stockwerk) oder Eigenschaft.",
-  alltext:"Alle Fragetexte",help:"Hilfe",inTitle:"Willkommen bei den Netzwerkgeneratoren",
+  alltext:"Alle Fragetexte",help:"Hilfe",inTitle:"Willkommen beim Netzwerkgeneratoren-Atlas",
   inLead:"Ein Katalog der Fragen, mit denen soziale Netzwerke erhoben werden – im Originalwortlaut und mit den Studien, die sie eingesetzt haben. Hilfreich, wenn Sie einen <b>Fragebogen bauen</b>, <b>Fragen vergleichen</b> oder <b>passende Studien finden</b> wollen.",
   inSteps:["<b>Überblick:</b> alle Fragen, sortiert von der einfachen Zugehörigkeit (Stufe 0) bis zum Gesamtnetzwerk (Stufe 4). Eine Zeile anklicken öffnet den ausführlichen Eintrag.","<b>Suchen &amp; filtern:</b> nach Stichwort, Relation (z. B. Rat, Wissen) oder nur nach wörtlich belegten Fragen.","<b>Übernehmen:</b> Fragetext kopieren oder einen Link zum Eintrag teilen."],
-  inSymW:"Fragetext wörtlich belegt",inDont:"Nicht mehr anzeigen",inGo:"Los geht’s",inClose:"Schließen",inHint:"Diese Hilfe finden Sie jederzeit über „?“ oben neben DE / EN.",qMissing:"Wortlaut fehlt noch",toTop:"Nach oben",toBottom:"Nach unten",filters:n=>n?`Filter (${n})`:"Filter",link:"Link kopieren",linkDone:"Link kopiert",
+  inSymDesign:"Design: wie weit reicht das Netz?",inStages:["Gemeinsames Merkmal","Ego nennt Alteri","+ Alter-Alter-Angaben","Alteri selbst befragt","Gesamtnetzwerk"],
+  inSymNodes:"Knoten",inNodes:["Person","Organisation / Gruppe","Kategorie (Rolle, Beruf …)"],inMode:"Zwei gleiche Formen = einmodal, verschiedene = zweimodal (z. B. Person – Projekt).",inSymText:"Fragetext",inDont:"Nicht mehr anzeigen",inGo:"Los geht’s",inClose:"Schließen",inHint:"Diese Hilfe finden Sie jederzeit über „?“ oben neben DE / EN.",qMissing:"Wortlaut fehlt noch",toTop:"Nach oben",toBottom:"Nach unten",filters:n=>n?`Filter (${n})`:"Filter",link:"Link kopieren",linkDone:"Link kopiert",
   unpub:"Unveröffentlichte Erhebung",papAll:n=>`Auch ${n} noch nicht ausgewertete Studien zeigen`,papHidden:n=>`${n} weitere Studien sind noch keinem Generator zugeordnet und ausgeblendet.`,
-  cite:d=>`Zitiervorschlag: Netzwerkgeneratoren – Katalog von Fragen zur Erhebung sozialer Netzwerke. https://d-w216.github.io/netzwerkgeneratoren/ (abgerufen am ${d}).`,
+  cite:d=>`Zitiervorschlag: Netzwerkgeneratoren-Atlas – Katalog von Fragen zur Erhebung sozialer Netzwerke. https://d-w216.github.io/netzwerkgeneratoren/ (abgerufen am ${d}).`,
   contact:"Ergänzungen und Korrekturen:"},
- en:{title:"Network generators",lede:"Survey questions for collecting social network data, in their original wording – with the studies that used them.",
+ en:{title:"Network Generator Atlas",lede:"Survey questions for collecting social network data, in their original wording – with the studies that used them.",
   search:"Search question text, name, author or title",alldesign:"All designs",allebene:"All actor types",allmodus:"One- and two-mode",allrelationstyp:"All relation types",hDesign:"Design: from ego to whole network",hEbene:"Nodes: left the actors, right what they are linked to",hModus:"Mode: what are actors linked to?",
   legend:"What do the symbols mean?",legendNote:"Each title is preceded by two symbols: the design and the node types (same shapes left and right = one-mode, different = two-mode). In the design symbol: black = ego, green = surveyed themselves, empty = named only, dashed line = reported by ego, dashed frame = bounded group with roster.",
   tabGen:"Generators",tabPap:"Studies",gen1:"generator",genN:"generators",pap1:"study",papN:"studies",loading:"Loading data …",
@@ -187,12 +190,13 @@ const UI = {
   ovCount:(g,l)=>`${g} ${g===1?"generator":"generators"} · ${l} ${l===1?"link":"links"} to studies · sorted by design`,ovEmpty:"No generator recorded yet.",ovGo:"Entry →",
   colType:"Type",colId:"ID",colName:"Name",colRel:"Relation",colForm:"Collection",colText:"Text",colN:"Studies",
   stage0:"Stage 0 = no reported tie but a shared attribute turned into ties afterwards: affiliation (project, group), location (office, floor) or characteristic.",
-  alltext:"All question texts",help:"Help",inTitle:"Welcome to the network generators",
+  alltext:"All question texts",help:"Help",inTitle:"Welcome to the Network Generator Atlas",
   inLead:"A catalogue of the questions used to collect social network data – in their original wording and with the studies that used them. Useful when you want to <b>build a questionnaire</b>, <b>compare questions</b> or <b>find suitable studies</b>.",
   inSteps:["<b>Overview:</b> all questions, sorted from simple affiliation (stage 0) to the whole network (stage 4). Click a row to open the full entry.","<b>Search &amp; filter:</b> by keyword, relation (e.g. advice, knowledge) or verbatim questions only.","<b>Reuse:</b> copy the question text or share a link to the entry."],
-  inSymW:"Question text verbatim",inDont:"Don’t show again",inGo:"Let’s go",inClose:"Close",inHint:"You can open this help at any time with “?” next to DE / EN.",qMissing:"Wording still missing",toTop:"Back to top",toBottom:"To the bottom",filters:n=>n?`Filters (${n})`:"Filters",link:"Copy link",linkDone:"Link copied",
+  inSymDesign:"Design: how far does the network reach?",inStages:["Shared attribute","Ego names alters","+ alter–alter ties","Alters surveyed","Whole network"],
+  inSymNodes:"Nodes",inNodes:["Person","Organisation / group","Category (role, occupation …)"],inMode:"Two identical shapes = one-mode, different shapes = two-mode (e.g. person – project).",inSymText:"Question text",inDont:"Don’t show again",inGo:"Let’s go",inClose:"Close",inHint:"You can open this help at any time with “?” next to DE / EN.",qMissing:"Wording still missing",toTop:"Back to top",toBottom:"To the bottom",filters:n=>n?`Filters (${n})`:"Filters",link:"Copy link",linkDone:"Link copied",
   unpub:"Unpublished survey",papAll:n=>`Also show ${n} studies not yet analysed`,papHidden:n=>`${n} more studies are not yet linked to a generator and are hidden.`,
-  cite:d=>`Suggested citation: Network generators – a catalogue of survey questions for collecting social network data. https://d-w216.github.io/netzwerkgeneratoren/ (accessed ${d}).`,
+  cite:d=>`Suggested citation: Network Generator Atlas – a catalogue of survey questions for collecting social network data. https://d-w216.github.io/netzwerkgeneratoren/ (accessed ${d}).`,
   contact:"Additions and corrections:"}
 };
 
@@ -344,10 +348,16 @@ const INTRO_KEY="ng-intro-seen";
 function renderIntro(){const d=$("#intro"),keep=d.querySelector("#in-dont");const chk=keep?keep.checked:true;
   d.innerHTML=`<div class="in-head"><h2 id="in-title">${esc(t("inTitle"))}</h2><button type="button" class="in-x" id="in-x" aria-label="${esc(t("inClose"))}">×</button></div>
   <p class="in-lead">${t("inLead")}</p><ol class="in-steps">${t("inSteps").map((x,i)=>`<li><span class="num" aria-hidden="true">${i+1}</span><span>${x}</span></li>`).join("")}</ol>
-  <div class="in-sym"><span>${stIcon("w")}${esc(t("inSymW"))}</span><span>${stIcon("s")}${esc(t("sts"))}</span><span>${stIcon("f")}${esc(t("stf"))}</span></div>
-  <div class="in-foot"><label><input type="checkbox" id="in-dont"${chk?" checked":""}> ${esc(t("inDont"))}</label><button type="button" class="in-go" id="in-go" autofocus>${esc(t("inGo"))}</button></div>
+  <div class="in-sym"><span class="in-h">${esc(t("inSymDesign"))}</span>
+   <div class="in-row">${ORDER.map((d,i)=>`<span>${svg("design",d,designLabel(d))}<span><b>${i}</b> ${esc(t("inStages")[i])}</span></span>`).join("")}</div>
+   <span class="in-h">${esc(t("inSymNodes"))}</span>
+   <div class="in-row">${["Person","Organisation/Gruppe","Objekt/Kategorie"].map((k,i)=>`<span><svg class="icon nd" viewBox="9 9 14 14" aria-hidden="true">${SHAPE[k](16,16)}</svg>${esc(t("inNodes")[i])}</span>`).join("")}</div>
+   <span class="in-note">${esc(t("inMode"))}</span>
+   <span class="in-h">${esc(t("inSymText"))}</span>
+   <div class="in-row">${["w","s","f"].map(k=>`<span>${stIcon(k)}${esc(t("st"+k))}</span>`).join("")}</div></div>
+  <div class="in-foot"><label><input type="checkbox" id="in-dont"${chk?" checked":""}> ${esc(t("inDont"))}</label><button type="button" class="in-go" id="in-go">${esc(t("inGo"))}</button></div>
   <p class="in-hint">${esc(t("inHint"))}</p>`}
-function openIntro(){const d=$("#intro");renderIntro();if(typeof d.showModal==="function"){if(!d.open)d.showModal()}else d.setAttribute("open","");$("#in-go")?.focus()}
+function openIntro(){const d=$("#intro");renderIntro();if(typeof d.showModal==="function"){if(!d.open)d.showModal()}else d.setAttribute("open","");d.scrollTop=0;$("#in-go")?.focus({preventScroll:true});d.scrollTop=0}
 function closeIntro(){const d=$("#intro");if(typeof d.close==="function"&&d.open)d.close();else{d.removeAttribute("open");onIntroClose()}}
 function onIntroClose(){try{$("#in-dont")?.checked?localStorage.setItem(INTRO_KEY,"1"):localStorage.removeItem(INTRO_KEY)}catch(e){}$("#help-btn").focus({preventScroll:true})}
 $("#intro").addEventListener("click",e=>{const d=$("#intro");if(e.target.id==="in-go"||e.target.id==="in-x")return closeIntro();
